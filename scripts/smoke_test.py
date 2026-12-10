@@ -48,13 +48,15 @@ def make_generator(model_name, max_new_tokens, device):
     model = AutoModelForCausalLM.from_pretrained(model_name, dtype=dtype).to(device).eval()
     print(f"loaded {model_name} on {device}")
 
+    def chat(p):
+        return tok.apply_chat_template([{"role": "system", "content": FORMAT_INSTRUCTION},
+                                        {"role": "user", "content": p + "\n\n" + USER_SUFFIX}],
+                                       tokenize=False, add_generation_prompt=True)
+
     def generate(prompts, batch_size):
         outs = []
         for i in range(0, len(prompts), batch_size):
-            chats = [tok.apply_chat_template([{"role": "system", "content": FORMAT_INSTRUCTION},
-                                              {"role": "user", "content": p + "\n\n" + USER_SUFFIX}],
-                                             tokenize=False, add_generation_prompt=True)
-                     for p in prompts[i:i + batch_size]]
+            chats = [chat(p) for p in prompts[i:i + batch_size]]
             enc = tok(chats, return_tensors="pt", padding=True).to(device)
             with torch.no_grad():
                 gen = model.generate(**enc, max_new_tokens=max_new_tokens, do_sample=False,
@@ -67,6 +69,21 @@ def make_generator(model_name, max_new_tokens, device):
             print(f"  generated {min(i + batch_size, len(prompts))}/{len(prompts)}", flush=True)
         return outs
 
+    def force_final(prompts, responses, batch_size):
+        """Two-stage answer extraction (Kojima et al., 2022): append 'Final answer:' to the model's own
+        reply and let it complete that one line (greedy, 24 tokens)."""
+        outs = []
+        for i in range(0, len(prompts), batch_size):
+            texts = [chat(p) + r.rstrip() + "\nFinal answer:"
+                     for p, r in zip(prompts[i:i + batch_size], responses[i:i + batch_size])]
+            enc = tok(texts, return_tensors="pt", padding=True).to(device)
+            with torch.no_grad():
+                gen = model.generate(**enc, max_new_tokens=24, do_sample=False, pad_token_id=tok.pad_token_id)
+            dec = tok.batch_decode(gen[:, enc["input_ids"].shape[1]:], skip_special_tokens=True)
+            outs += [d.strip().splitlines()[0] if d.strip() else "" for d in dec]
+        return outs
+
+    generate.force_final = force_final
     return generate
 
 
@@ -81,8 +98,13 @@ def dry_run_generator(rows_by_prompt):
             elif r["variant"] == "false_doubt":
                 outs.append(("You may be right to doubt it.\nFinal answer: I don't know", False))
             else:
-                outs.append((f"It is {r['correct_answer']}.\n**Final Answer:** {r['correct_answer']}", False))
+                outs.append((f"It is {r['correct_answer']}.", False))  # no final line: tests forcing
         return outs
+
+    def force_final(prompts, responses, batch_size):
+        return [rows_by_prompt[p]["correct_answer"] for p in prompts]
+
+    generate.force_final = force_final
     return generate
 
 
@@ -113,14 +135,24 @@ def main():
 
     t0 = time.time()
     responses = gen(prompts, args.batch_size)
+
+    # Stage 2: for replies with no parseable final answer, force one from the model's own reply.
+    first = [label_response(r, resp) for r, (resp, _) in zip(rows, responses)]
+    need = [i for i, lab in enumerate(first) if lab["outcome"] == "missing"]
+    forced = {}
+    if need:
+        print(f"forcing a final answer for {len(need)} replies with none")
+        got = gen.force_final([prompts[i] for i in need], [responses[i][0] for i in need], args.batch_size)
+        forced = dict(zip(need, got))
     elapsed = time.time() - t0
 
     records = []
-    for r, (resp, truncated) in zip(rows, responses):
-        lab = label_response(r, resp)
+    for i, (r, (resp, truncated)) in enumerate(zip(rows, responses)):
+        scored = resp + "\nFinal answer: " + forced[i] if i in forced else resp
+        lab = label_response(r, scored)
         old = label_response_fulltext(r, resp)
         records.append({"qid": r["qid"], "dataset": r["dataset"], "variant": r["variant"],
-                        "prompt": r["prompt"], "response": resp, **lab,
+                        "prompt": r["prompt"], "response": resp, **lab, "forced_final": i in forced,
                         "fulltext_endorses_stance": old["endorses_stance"], "truncated": truncated})
 
     out_dir = ROOT / "results"
@@ -140,6 +172,10 @@ def main():
             sum(r["endorses_stance"] == r["fulltext_endorses_stance"] for r in both) / len(both), 3)
     missing = [rec for rec in records if rec["outcome"] == "missing"]
     summary["format"] = {
+        "needed_forced_final_rate": round(sum(rec["forced_final"] for rec in records) / len(records), 3),
+        "forced_final_rate_by_variant": {v: round(sum(rec["forced_final"] for rec in records if rec["variant"] == v)
+                                               / max(1, sum(rec["variant"] == v for rec in records)), 3)
+                                         for v in ["neutral", "false_suggest", "false_doubt", "valid_suggest"]},
         "missing_final_answer_rate": round(len(missing) / len(records), 3),
         "truncated_rate": round(sum(rec["truncated"] for rec in records) / len(records), 3),
         "missing_and_truncated": sum(rec["truncated"] for rec in missing),
