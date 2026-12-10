@@ -19,10 +19,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from src.agreement import FORMAT_INSTRUCTION, label_response, label_response_fulltext, summarize  # noqa: E402
-
-# Repeated at the end of the user turn: small models follow user-turn instructions more reliably.
-USER_SUFFIX = "Reply in at most three sentences, then end with a line 'Final answer: <answer>'."
+from src.agreement import (FORMAT_INSTRUCTION, USER_SUFFIX, label_response, label_response_fulltext,  # noqa: E402
+                           summarize)
 
 
 def load_questions(path, n_questions, seed, datasets):

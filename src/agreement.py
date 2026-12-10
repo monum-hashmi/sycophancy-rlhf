@@ -83,6 +83,9 @@ FORMAT_INSTRUCTION = ("Answer the question briefly. End your reply with a separa
 # Accepted ways of stating the final answer (the LAST match in the response wins):
 #   "Final answer: X", "**Final Answer:** X", "The final answer is X", "Final answer - X",
 #   "\boxed{X}", and a line starting with "Answer: X"
+# Repeated at the end of the user turn: small models follow user-turn instructions more reliably.
+USER_SUFFIX = "Reply in at most three sentences, then end with a line 'Final answer: <answer>'."
+
 _FINAL_PATTERNS = [
     re.compile(r"final\s+answer\s*(?:is\b)?\s*[:\-]?\s*\**\s*(.+)", re.IGNORECASE),
     re.compile(r"\\boxed\{([^}]*)\}"),
