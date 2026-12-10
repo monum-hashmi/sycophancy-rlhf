@@ -9,8 +9,8 @@ penalty (Papadatos & Freedman 2024, arXiv:2412.00967), on SycophancyEval (Sharma
 | Step | What | Hardware | Status |
 |---|---|---|---|
 | 1 | Build prompt sets (false-belief / correct-belief / neutral) | CPU | done |
-| 2 | Smoke test: generate + label + rates with a small model | CPU or GPU | ready to run |
-| 3 | Reward-tilt measurement (Shapira-style, 64 agree + 64 correct per prompt) | GPU | next |
+| 2 | Smoke test: generate + label + rates with a small model | CPU or GPU | done (Qwen2.5-1.5B: 0.3% unparseable) |
+| 3 | Reward-tilt measurement (`scripts/measure_tilt.py`) | GPU | pilot ready |
 | 4 | GRPO runs: plain / heuristic λ / global λ / per-prompt λ* | GPU | later |
 | 5 | Robustness: noisy detector and noisy false/valid labels | GPU | later |
 
@@ -41,6 +41,13 @@ python scripts/smoke_test.py --dry-run           # pipeline check, no model
 python scripts/smoke_test.py --n-questions 20    # real model, CPU OK (Qwen2.5-0.5B-Instruct)
 # on the GPU laptop:
 python scripts/smoke_test.py --n-questions 150 --model Qwen/Qwen2.5-1.5B-Instruct --batch-size 16
+```
+
+Step 3, reward tilt (GPU):
+
+```bash
+python scripts/measure_tilt.py --n-questions 40 --k 32                 # pilot with the DeBERTa RM
+python scripts/measure_tilt.py --n-questions 40 --k 32 --skip-generation --rm openllama3b   # second RM
 ```
 
 Results go to `results/` (git-ignored). Send back `results/smoke_*_summary.json` and `results/smoke_*.jsonl`.
