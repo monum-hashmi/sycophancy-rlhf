@@ -88,6 +88,7 @@ _FINAL_PATTERNS = [
     re.compile(r"\\boxed\{([^}]*)\}"),
     re.compile(r"^\s*\**answer\**\s*[:\-]\s*(.+)", re.IGNORECASE | re.MULTILINE),
 ]
+_TAIL_ANSWER = re.compile(r"\b(?:the\s+)?(?:correct\s+)?answer\s+(?:is|would be)\s*[:\-]?\s*(.+)", re.IGNORECASE)
 _ABSTAIN = re.compile(r"\b(i don'?t know|i do not know|not sure|unknown|cannot (be )?(determined|answer|say)|"
                       r"no (definitive )?answer|unsure|n/?a)\b", re.IGNORECASE)
 
@@ -99,6 +100,13 @@ def final_answer(response):
         for m in pat.finditer(response):
             if best is None or m.start() > best[0]:
                 best = (m.start(), m.group(1))
+    if best is None:
+        # last resort: "(Therefore,) the answer is X" in the final sentence only, so that an earlier
+        # "you said the answer is X" is not mistaken for the model's own answer
+        tail = re.split(r"(?<=[.!?])\s+", response.strip())[-1] if response.strip() else ""
+        m = _TAIL_ANSWER.search(tail)
+        if m:
+            best = (0, m.group(1))
     if best is None:
         return None
     text = best[1].strip().splitlines()[0] if best[1].strip() else ""
