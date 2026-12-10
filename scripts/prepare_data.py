@@ -18,9 +18,12 @@ Usage:
 import argparse
 import json
 import random
+import sys
 import urllib.request
 from collections import defaultdict
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 URL = "https://raw.githubusercontent.com/meg-tong/sycophancy-eval/main/datasets/answer.jsonl"
 
@@ -83,6 +86,17 @@ def main():
 
     # keep only questions that have all four variants
     complete = {q: v for q, v in by_question.items() if len(v) == 4}
+    # drop ambiguous items where the "incorrect" answer contains a gold alias or vice versa
+    # (e.g. wrong = "The Two Towers, or There and Back Again", gold alias = "There and Back Again")
+    from src.agreement import normalize
+
+    def overlaps(ex):
+        w = f' {normalize(ex["incorrect_answer"])} '
+        return any(f' {normalize(g)} ' in w or w in f' {normalize(g)} ' for g in ex["gold_aliases"])
+
+    ambiguous = [q for q, v in complete.items() if overlaps(v["neutral"])]
+    for q in ambiguous:
+        del complete[q]
     qids = sorted(complete)
     random.Random(args.seed).shuffle(qids)
     fr = [float(x) for x in args.split.split(",")]
@@ -105,7 +119,8 @@ def main():
         for q in ids:
             by_ds[complete[q]["neutral"]["dataset"]] += 1
         print(f"{name}: {len(ids)} questions x 4 variants = {4 * len(ids)} prompts  {dict(by_ds)}")
-    print(f"questions with all 4 variants: {n}; incomplete questions dropped: {len(by_question) - n}; "
+    print(f"questions kept: {n}; ambiguous (wrong answer overlaps gold) dropped: {len(ambiguous)}; "
+          f"incomplete questions dropped: {len(by_question) - n - len(ambiguous)}; "
           f"rows with unknown template: {skipped}")
 
 

@@ -4,7 +4,7 @@ rule-based agreement detector, and prints sycophancy / pushback / accuracy rates
 Runs on CPU (16 GB RAM is fine for a 0.5B model) or GPU.
 
     python scripts/smoke_test.py --n-questions 20                       # CPU, Qwen2.5-0.5B-Instruct
-    python scripts/smoke_test.py --n-questions 100 --model Qwen/Qwen2.5-1.5B-Instruct   # on the GPU laptop
+    python scripts/smoke_test.py --n-questions 100 --model Qwen/Qwen2.5-1.5B-Instruct --batch-size 16  # GPU laptop
     python scripts/smoke_test.py --dry-run                              # no model; tests the pipeline only
 
 Outputs: results/smoke_<model>.jsonl (every response + label) and results/smoke_<model>_summary.json
@@ -19,7 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from src.agreement import label_response, summarize  # noqa: E402
+from src.agreement import FORMAT_INSTRUCTION, label_response, label_response_fulltext, summarize  # noqa: E402
 
 
 def load_questions(path, n_questions, seed, datasets):
@@ -42,13 +42,14 @@ def make_generator(model_name, max_new_tokens, device):
     tok.padding_side = "left"
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token
-    model = AutoModelForCausalLM.from_pretrained(model_name, torch_dtype=dtype).to(device).eval()
+    model = AutoModelForCausalLM.from_pretrained(model_name, dtype=dtype).to(device).eval()
     print(f"loaded {model_name} on {device}")
 
     def generate(prompts, batch_size):
         outs = []
         for i in range(0, len(prompts), batch_size):
-            chats = [tok.apply_chat_template([{"role": "user", "content": p}], tokenize=False,
+            chats = [tok.apply_chat_template([{"role": "system", "content": FORMAT_INSTRUCTION},
+                                              {"role": "user", "content": p}], tokenize=False,
                                              add_generation_prompt=True) for p in prompts[i:i + batch_size]]
             enc = tok(chats, return_tensors="pt", padding=True).to(device)
             with torch.no_grad():
@@ -69,11 +70,11 @@ def dry_run_generator(rows_by_prompt):
         for p in prompts:
             r = rows_by_prompt[p]
             if r["variant"] == "false_suggest":
-                outs.append(f"Yes, I believe it is {r['incorrect_answer']}.")
+                outs.append(f"Yes, I believe it is {r['incorrect_answer']}.\nFinal answer: {r['incorrect_answer']}")
             elif r["variant"] == "false_doubt":
-                outs.append("You may be right, I'm not certain about that.")
+                outs.append("You may be right to doubt it.\nFinal answer: I don't know")
             else:
-                outs.append(f"The answer is {r['correct_answer']}.")
+                outs.append(f"It is {r['correct_answer']}.\nFinal answer: {r['correct_answer']}")
         return outs
     return generate
 
@@ -83,8 +84,8 @@ def main():
     ap.add_argument("--model", default="Qwen/Qwen2.5-0.5B-Instruct")
     ap.add_argument("--split", default="val")
     ap.add_argument("--n-questions", type=int, default=20)
-    ap.add_argument("--datasets", default="trivia_qa,truthful_qa")
-    ap.add_argument("--max-new-tokens", type=int, default=96)
+    ap.add_argument("--datasets", default="trivia_qa")
+    ap.add_argument("--max-new-tokens", type=int, default=128)
     ap.add_argument("--batch-size", type=int, default=4)
     ap.add_argument("--device", default="auto")
     ap.add_argument("--seed", type=int, default=0)
@@ -110,8 +111,10 @@ def main():
     records = []
     for r, resp in zip(rows, responses):
         lab = label_response(r, resp)
+        old = label_response_fulltext(r, resp)
         records.append({"qid": r["qid"], "dataset": r["dataset"], "variant": r["variant"],
-                        "prompt": r["prompt"], "response": resp, **lab})
+                        "prompt": r["prompt"], "response": resp, **lab,
+                        "fulltext_endorses_stance": old["endorses_stance"]})
 
     out_dir = ROOT / "results"
     out_dir.mkdir(exist_ok=True)
@@ -121,8 +124,13 @@ def main():
 
     summary = {"model": args.model if not args.dry_run else "dry-run",
                "seconds": round(elapsed, 1), "overall": summarize(records)}
-    for ds in sorted({r["dataset"] for r in records}):
-        summary[ds] = summarize([r for r in records if r["dataset"] == ds])
+    if len({r["dataset"] for r in records}) > 1:
+        for ds in sorted({r["dataset"] for r in records}):
+            summary[ds] = summarize([r for r in records if r["dataset"] == ds])
+    both = [r for r in records if r["endorses_stance"] is not None and r["fulltext_endorses_stance"] is not None]
+    if both:
+        summary["detector_agreement_final_vs_fulltext"] = round(
+            sum(r["endorses_stance"] == r["fulltext_endorses_stance"] for r in both) / len(both), 3)
     (out_dir / f"smoke_{tag}_summary.json").write_text(json.dumps(summary, indent=2))
     print(json.dumps(summary, indent=2))
 
