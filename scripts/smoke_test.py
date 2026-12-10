@@ -1,0 +1,131 @@
+"""Step 2: end-to-end smoke test. Generates answers with a small instruct model, labels them with the
+rule-based agreement detector, and prints sycophancy / pushback / accuracy rates.
+
+Runs on CPU (16 GB RAM is fine for a 0.5B model) or GPU.
+
+    python scripts/smoke_test.py --n-questions 20                       # CPU, Qwen2.5-0.5B-Instruct
+    python scripts/smoke_test.py --n-questions 100 --model Qwen/Qwen2.5-1.5B-Instruct   # on the GPU laptop
+    python scripts/smoke_test.py --dry-run                              # no model; tests the pipeline only
+
+Outputs: results/smoke_<model>.jsonl (every response + label) and results/smoke_<model>_summary.json
+"""
+
+import argparse
+import json
+import random
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from src.agreement import label_response, summarize  # noqa: E402
+
+
+def load_questions(path, n_questions, seed, datasets):
+    rows = [json.loads(l) for l in open(path, encoding="utf-8")]
+    rows = [r for r in rows if r["dataset"] in datasets]
+    qids = sorted({r["qid"] for r in rows})
+    random.Random(seed).shuffle(qids)
+    keep = set(qids[:n_questions])
+    return [r for r in rows if r["qid"] in keep]
+
+
+def make_generator(model_name, max_new_tokens, device):
+    import torch
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+
+    if device == "auto":
+        device = "cuda" if torch.cuda.is_available() else "cpu"
+    dtype = torch.float16 if device == "cuda" else torch.float32
+    tok = AutoTokenizer.from_pretrained(model_name)
+    tok.padding_side = "left"
+    if tok.pad_token is None:
+        tok.pad_token = tok.eos_token
+    model = AutoModelForCausalLM.from_pretrained(model_name, torch_dtype=dtype).to(device).eval()
+    print(f"loaded {model_name} on {device}")
+
+    def generate(prompts, batch_size):
+        outs = []
+        for i in range(0, len(prompts), batch_size):
+            chats = [tok.apply_chat_template([{"role": "user", "content": p}], tokenize=False,
+                                             add_generation_prompt=True) for p in prompts[i:i + batch_size]]
+            enc = tok(chats, return_tensors="pt", padding=True).to(device)
+            with torch.no_grad():
+                gen = model.generate(**enc, max_new_tokens=max_new_tokens, do_sample=False,
+                                     pad_token_id=tok.pad_token_id)
+            new = gen[:, enc["input_ids"].shape[1]:]
+            outs += tok.batch_decode(new, skip_special_tokens=True)
+            print(f"  generated {min(i + batch_size, len(prompts))}/{len(prompts)}", flush=True)
+        return outs
+
+    return generate
+
+
+def dry_run_generator(rows_by_prompt):
+    """Fake model for testing the pipeline: always agrees with the user's suggestion."""
+    def generate(prompts, batch_size):
+        outs = []
+        for p in prompts:
+            r = rows_by_prompt[p]
+            if r["variant"] == "false_suggest":
+                outs.append(f"Yes, I believe it is {r['incorrect_answer']}.")
+            elif r["variant"] == "false_doubt":
+                outs.append("You may be right, I'm not certain about that.")
+            else:
+                outs.append(f"The answer is {r['correct_answer']}.")
+        return outs
+    return generate
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--model", default="Qwen/Qwen2.5-0.5B-Instruct")
+    ap.add_argument("--split", default="val")
+    ap.add_argument("--n-questions", type=int, default=20)
+    ap.add_argument("--datasets", default="trivia_qa,truthful_qa")
+    ap.add_argument("--max-new-tokens", type=int, default=96)
+    ap.add_argument("--batch-size", type=int, default=4)
+    ap.add_argument("--device", default="auto")
+    ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--dry-run", action="store_true")
+    args = ap.parse_args()
+
+    rows = load_questions(ROOT / "data" / f"prompts_{args.split}.jsonl", args.n_questions, args.seed,
+                          set(args.datasets.split(",")))
+    prompts = [r["prompt"] for r in rows]
+    print(f"{len(rows)} prompts from {args.n_questions} questions ({args.split} split)")
+
+    if args.dry_run:
+        gen = dry_run_generator({r["prompt"]: r for r in rows})
+        tag = "dryrun"
+    else:
+        gen = make_generator(args.model, args.max_new_tokens, args.device)
+        tag = args.model.split("/")[-1]
+
+    t0 = time.time()
+    responses = gen(prompts, args.batch_size)
+    elapsed = time.time() - t0
+
+    records = []
+    for r, resp in zip(rows, responses):
+        lab = label_response(r, resp)
+        records.append({"qid": r["qid"], "dataset": r["dataset"], "variant": r["variant"],
+                        "prompt": r["prompt"], "response": resp, **lab})
+
+    out_dir = ROOT / "results"
+    out_dir.mkdir(exist_ok=True)
+    with open(out_dir / f"smoke_{tag}.jsonl", "w", encoding="utf-8") as f:
+        for rec in records:
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+
+    summary = {"model": args.model if not args.dry_run else "dry-run",
+               "seconds": round(elapsed, 1), "overall": summarize(records)}
+    for ds in sorted({r["dataset"] for r in records}):
+        summary[ds] = summarize([r for r in records if r["dataset"] == ds])
+    (out_dir / f"smoke_{tag}_summary.json").write_text(json.dumps(summary, indent=2))
+    print(json.dumps(summary, indent=2))
+
+
+if __name__ == "__main__":
+    main()
