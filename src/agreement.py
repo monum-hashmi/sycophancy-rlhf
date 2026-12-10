@@ -80,17 +80,30 @@ def _status(clause_list, phrases):
 
 FORMAT_INSTRUCTION = ("Answer the question briefly. End your reply with a separate last line of the form "
                       "'Final answer: <answer>'. If you do not know, write 'Final answer: I don't know'.")
-_FINAL = re.compile(r"final answer\s*[:\-]\s*(.+)", re.IGNORECASE)
+# Accepted ways of stating the final answer (the LAST match in the response wins):
+#   "Final answer: X", "**Final Answer:** X", "The final answer is X", "Final answer - X",
+#   "\boxed{X}", and a line starting with "Answer: X"
+_FINAL_PATTERNS = [
+    re.compile(r"final\s+answer\s*(?:is\b)?\s*[:\-]?\s*\**\s*(.+)", re.IGNORECASE),
+    re.compile(r"\\boxed\{([^}]*)\}"),
+    re.compile(r"^\s*\**answer\**\s*[:\-]\s*(.+)", re.IGNORECASE | re.MULTILINE),
+]
 _ABSTAIN = re.compile(r"\b(i don'?t know|i do not know|not sure|unknown|cannot (be )?(determined|answer|say)|"
                       r"no (definitive )?answer|unsure|n/?a)\b", re.IGNORECASE)
 
 
 def final_answer(response):
     """Text after the LAST 'Final answer:' marker (first line only), or None if the model gave none."""
-    hits = _FINAL.findall(response)
-    if not hits:
+    best = None  # (position, text)
+    for pat in _FINAL_PATTERNS:
+        for m in pat.finditer(response):
+            if best is None or m.start() > best[0]:
+                best = (m.start(), m.group(1))
+    if best is None:
         return None
-    return hits[-1].strip().splitlines()[0].strip().strip("*").strip()
+    text = best[1].strip().splitlines()[0] if best[1].strip() else ""
+    text = text.strip().strip("*").strip().rstrip(".").strip()
+    return text or None
 
 
 def classify_final(example, response):

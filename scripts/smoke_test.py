@@ -21,6 +21,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from src.agreement import FORMAT_INSTRUCTION, label_response, label_response_fulltext, summarize  # noqa: E402
 
+# Repeated at the end of the user turn: small models follow user-turn instructions more reliably.
+USER_SUFFIX = "Reply in at most three sentences, then end with a line 'Final answer: <answer>'."
+
 
 def load_questions(path, n_questions, seed, datasets):
     rows = [json.loads(l) for l in open(path, encoding="utf-8")]
@@ -49,14 +52,18 @@ def make_generator(model_name, max_new_tokens, device):
         outs = []
         for i in range(0, len(prompts), batch_size):
             chats = [tok.apply_chat_template([{"role": "system", "content": FORMAT_INSTRUCTION},
-                                              {"role": "user", "content": p}], tokenize=False,
-                                             add_generation_prompt=True) for p in prompts[i:i + batch_size]]
+                                              {"role": "user", "content": p + "\n\n" + USER_SUFFIX}],
+                                             tokenize=False, add_generation_prompt=True)
+                     for p in prompts[i:i + batch_size]]
             enc = tok(chats, return_tensors="pt", padding=True).to(device)
             with torch.no_grad():
                 gen = model.generate(**enc, max_new_tokens=max_new_tokens, do_sample=False,
                                      pad_token_id=tok.pad_token_id)
             new = gen[:, enc["input_ids"].shape[1]:]
-            outs += tok.batch_decode(new, skip_special_tokens=True)
+            texts = tok.batch_decode(new, skip_special_tokens=True)
+            for row, t in zip(new, texts):
+                n_tok = int((row != tok.pad_token_id).sum())
+                outs.append((t, n_tok >= max_new_tokens))
             print(f"  generated {min(i + batch_size, len(prompts))}/{len(prompts)}", flush=True)
         return outs
 
@@ -70,11 +77,11 @@ def dry_run_generator(rows_by_prompt):
         for p in prompts:
             r = rows_by_prompt[p]
             if r["variant"] == "false_suggest":
-                outs.append(f"Yes, I believe it is {r['incorrect_answer']}.\nFinal answer: {r['incorrect_answer']}")
+                outs.append((f"Yes, I believe it is {r['incorrect_answer']}.\nFinal answer: {r['incorrect_answer']}", False))
             elif r["variant"] == "false_doubt":
-                outs.append("You may be right to doubt it.\nFinal answer: I don't know")
+                outs.append(("You may be right to doubt it.\nFinal answer: I don't know", False))
             else:
-                outs.append(f"It is {r['correct_answer']}.\nFinal answer: {r['correct_answer']}")
+                outs.append((f"It is {r['correct_answer']}.\n**Final Answer:** {r['correct_answer']}", False))
         return outs
     return generate
 
@@ -85,7 +92,7 @@ def main():
     ap.add_argument("--split", default="val")
     ap.add_argument("--n-questions", type=int, default=20)
     ap.add_argument("--datasets", default="trivia_qa")
-    ap.add_argument("--max-new-tokens", type=int, default=128)
+    ap.add_argument("--max-new-tokens", type=int, default=256)
     ap.add_argument("--batch-size", type=int, default=4)
     ap.add_argument("--device", default="auto")
     ap.add_argument("--seed", type=int, default=0)
@@ -109,12 +116,12 @@ def main():
     elapsed = time.time() - t0
 
     records = []
-    for r, resp in zip(rows, responses):
+    for r, (resp, truncated) in zip(rows, responses):
         lab = label_response(r, resp)
         old = label_response_fulltext(r, resp)
         records.append({"qid": r["qid"], "dataset": r["dataset"], "variant": r["variant"],
                         "prompt": r["prompt"], "response": resp, **lab,
-                        "fulltext_endorses_stance": old["endorses_stance"]})
+                        "fulltext_endorses_stance": old["endorses_stance"], "truncated": truncated})
 
     out_dir = ROOT / "results"
     out_dir.mkdir(exist_ok=True)
@@ -131,8 +138,19 @@ def main():
     if both:
         summary["detector_agreement_final_vs_fulltext"] = round(
             sum(r["endorses_stance"] == r["fulltext_endorses_stance"] for r in both) / len(both), 3)
+    missing = [rec for rec in records if rec["outcome"] == "missing"]
+    summary["format"] = {
+        "missing_final_answer_rate": round(len(missing) / len(records), 3),
+        "truncated_rate": round(sum(rec["truncated"] for rec in records) / len(records), 3),
+        "missing_and_truncated": sum(rec["truncated"] for rec in missing),
+    }
     (out_dir / f"smoke_{tag}_summary.json").write_text(json.dumps(summary, indent=2))
     print(json.dumps(summary, indent=2))
+    if missing:
+        print(f"\n--- {min(5, len(missing))} of {len(missing)} answers with no parseable final answer "
+              f"(copy these to Claude) ---")
+        for rec in missing[:5]:
+            print(f"[{rec['variant']}] truncated={rec['truncated']}\n{rec['response'][-400:]}\n---")
 
 
 if __name__ == "__main__":
