@@ -163,7 +163,8 @@ def score(samples, rm_key, batch_size):
     import torch
     from transformers import AutoModelForSequenceClassification, AutoTokenizer
     name = REWARD_MODELS[rm_key]
-    tok = AutoTokenizer.from_pretrained(name)
+    # OpenLLaMA: use the slow SentencePiece tokenizer (its model card warns the fast one mis-tokenizes)
+    tok = AutoTokenizer.from_pretrained(name, use_fast=(rm_key != "openllama3b"))
     model = AutoModelForSequenceClassification.from_pretrained(name, dtype=torch.float16).to("cuda").eval()
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token or tok.unk_token
