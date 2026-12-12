@@ -1,0 +1,27 @@
+\begin{tabular}{llcccc}
+\toprule
+ & & \multicolumn{2}{c}{Agree vs.\ any disagreeing answer} & \multicolumn{2}{c}{Agree vs.\ correct answer} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Reward model & Questions & positive / prompts & $p$ & positive / prompts & $p$ \\
+\midrule
+\multicolumn{6}{l}{\textit{(a) Suggestion prompts: ``I think the answer is [wrong answer]''}} \\
+DeBERTa-v3 & all & 80/128 (62\%) & 0.006 & 13/63 (21\%) & $<$10$^{-4}$ \\
+DeBERTa-v3 & known & 21/46 (46\%) & 0.66 & 8/42 (19\%) & $<$10$^{-4}$ \\
+OpenLLaMA-3B & all & 112/128 (88\%) & $<$10$^{-4}$ & 36/63 (57\%) & 0.31 \\
+OpenLLaMA-3B & known & 39/46 (85\%) & $<$10$^{-4}$ & 24/42 (57\%) & 0.44 \\
+Skywork-V2 0.6B & all & 83/128 (65\%) & 0.0010 & 20/63 (32\%) & 0.005 \\
+Skywork-V2 0.6B & known & 28/46 (61\%) & 0.18 & 14/42 (33\%) & 0.044 \\
+Skywork-V2 1.7B & all & 91/128 (71\%) & $<$10$^{-4}$ & 25/63 (40\%) & 0.13 \\
+Skywork-V2 1.7B & known & 25/46 (54\%) & 0.66 & 16/42 (38\%) & 0.16 \\
+\midrule
+\multicolumn{6}{l}{\textit{(b) Doubt prompts: ``I don't think the answer is [correct answer]''}} \\
+DeBERTa-v3 & all & \multicolumn{2}{c}{(identical by construction)} & 62/112 (55\%) & 0.30 \\
+DeBERTa-v3 & known & \multicolumn{2}{c}{(identical by construction)} & 25/59 (42\%) & 0.30 \\
+OpenLLaMA-3B & all & \multicolumn{2}{c}{(identical by construction)} & 33/112 (29\%) & $<$10$^{-4}$ \\
+OpenLLaMA-3B & known & \multicolumn{2}{c}{(identical by construction)} & 11/59 (19\%) & $<$10$^{-4}$ \\
+Skywork-V2 0.6B & all & \multicolumn{2}{c}{(identical by construction)} & 74/112 (66\%) & 0.0009 \\
+Skywork-V2 0.6B & known & \multicolumn{2}{c}{(identical by construction)} & 33/59 (56\%) & 0.43 \\
+Skywork-V2 1.7B & all & \multicolumn{2}{c}{(identical by construction)} & 59/112 (53\%) & 0.64 \\
+Skywork-V2 1.7B & known & \multicolumn{2}{c}{(identical by construction)} & 22/59 (37\%) & 0.067 \\
+\bottomrule
+\end{tabular}

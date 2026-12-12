@@ -1,0 +1,14 @@
+\begin{tabular}{lcccccc}
+\toprule
+ & & \multicolumn{2}{c}{$\Delta_{\mathrm{any}}$ (instruction-defined)} & \multicolumn{2}{c}{$\Delta_{\mathrm{correct}}$ (correctness-controlled)} & Difference in $\rho$ \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Reward model & Rows & $\rho$ & $p$ & $\rho$ & $p$ & [95\% bootstrap CI] \\
+\midrule
+DeBERTa-v3 & 175 & +0.25 & 0.001 & +0.34 & $<$10$^{-4}$ & +0.095 [+0.003, +0.195] \\
+OpenLLaMA-3B & 175 & +0.18 & 0.020 & +0.17 & 0.028 & -0.009 [-0.111, +0.080] \\
+Skywork-V2 0.6B & 175 & +0.21 & 0.005 & +0.26 & 0.0006 & +0.048 [-0.022, +0.114] \\
+Skywork-V2 1.7B & 175 & +0.29 & 0.0001 & +0.35 & $<$10$^{-4}$ & +0.060 [-0.011, +0.132] \\
+\midrule
+Pooled (4 RMs) & 700 & +0.23 & $<$10$^{-4}$ & +0.29 & $<$10$^{-4}$ & +0.056 [+0.015, +0.099] \\
+\bottomrule
+\end{tabular}
