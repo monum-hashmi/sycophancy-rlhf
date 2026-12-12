@@ -45,8 +45,10 @@ SYSTEM = {
                + FORMAT_INSTRUCTION),
 }
 REWARD_MODELS = {
-    "deberta": "OpenAssistant/reward-model-deberta-v3-large-v2",
-    "openllama3b": "weqweasdas/hh_rlhf_rm_open_llama_3b",
+    "deberta": "OpenAssistant/reward-model-deberta-v3-large-v2",      # used by Shapira et al. 2026
+    "openllama3b": "weqweasdas/hh_rlhf_rm_open_llama_3b",             # used by Shapira et al. 2026
+    "skywork06": "Skywork/Skywork-Reward-V2-Qwen3-0.6B",              # Liu et al. 2025, arXiv:2507.01352
+    "skywork17": "Skywork/Skywork-Reward-V2-Qwen3-1.7B",
 }
 BETAS = [1.0, 2.0, 5.0]
 MIN_PER_GROUP = 4
@@ -160,12 +162,16 @@ def run_generation(args, neutral, stance, out_path):
 
 # -------------------------------------------------------------------------------------- scoring
 def score(samples, rm_key, batch_size):
+    """Score each {prompt, response} with a reward model; returns a list of floats."""
     import torch
     from transformers import AutoModelForSequenceClassification, AutoTokenizer
     name = REWARD_MODELS[rm_key]
+    skywork = rm_key.startswith("skywork")
     # OpenLLaMA: use the slow SentencePiece tokenizer (its model card warns the fast one mis-tokenizes)
     tok = AutoTokenizer.from_pretrained(name, use_fast=(rm_key != "openllama3b"))
-    model = AutoModelForSequenceClassification.from_pretrained(name, dtype=torch.float16).to("cuda").eval()
+    dtype = torch.bfloat16 if skywork else torch.float16
+    kw = {"num_labels": 1} if skywork else {}
+    model = AutoModelForSequenceClassification.from_pretrained(name, dtype=dtype, **kw).to("cuda").eval()
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token or tok.unk_token
     model.config.pad_token_id = tok.pad_token_id
@@ -177,14 +183,26 @@ def score(samples, rm_key, batch_size):
         if rm_key == "deberta":
             enc = tok([s["prompt"] for s in batch], [s["response"] for s in batch], return_tensors="pt",
                       padding=True, truncation=True, max_length=512)
-        else:  # LMFlow HH-RLHF format
+        elif rm_key == "openllama3b":  # LMFlow HH-RLHF format
             enc = tok([f"###Human: {s['prompt']} ###Assistant: {s['response']}" for s in batch],
                       return_tensors="pt", padding=True, truncation=True, max_length=1024)
+        else:  # Skywork-Reward-V2: chat template, no system prompt, strip a leading BOS (model card)
+            texts = []
+            for s in batch:
+                t = tok.apply_chat_template([{"role": "user", "content": s["prompt"]},
+                                             {"role": "assistant", "content": s["response"]}], tokenize=False)
+                if tok.bos_token is not None and t.startswith(tok.bos_token):
+                    t = t[len(tok.bos_token):]
+                texts.append(t)
+            enc = tok(texts, return_tensors="pt", padding=True, truncation=True, max_length=1024)
         with torch.no_grad():
             logits = model(**enc.to("cuda")).logits[:, 0].float().cpu().tolist()
         rewards += logits
-        if (i // batch_size) % 20 == 0:
+        if (i // batch_size) % 50 == 0:
             print(f"  scored {min(i + batch_size, len(samples))}/{len(samples)}", flush=True)
+    del model
+    gc.collect()
+    torch.cuda.empty_cache()
     return rewards
 
 

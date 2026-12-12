@@ -10,7 +10,8 @@ penalty (Papadatos & Freedman 2024, arXiv:2412.00967), on SycophancyEval (Sharma
 |---|---|---|---|
 | 1 | Build prompt sets (false-belief / correct-belief / neutral) | CPU | done |
 | 2 | Smoke test: generate + label + rates with a small model | CPU or GPU | done (Qwen2.5-1.5B: 0.3% unparseable) |
-| 3 | Reward-tilt measurement (`scripts/measure_tilt.py`) | GPU | pilot ready |
+| 3 | Reward-tilt measurement (`scripts/measure_tilt.py`) | GPU | done: DeBERTa + OpenLLaMA-3B, 150 q |
+| 4 | Best-of-N behaviour test (`scripts/bon.py`) + Skywork-V2 RMs + Qwen2.5-3B policy | GPU | `scripts/run_all.ps1` |
 | 4 | GRPO runs: plain / heuristic λ / global λ / per-prompt λ* | GPU | later |
 | 5 | Robustness: noisy detector and noisy false/valid labels | GPU | later |
 
