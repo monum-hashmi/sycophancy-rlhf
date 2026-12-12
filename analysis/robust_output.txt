@@ -1,0 +1,5 @@
+rho(correct-ctrl) - rho(Shapira), pooled 4 RMs : +0.056  95% CI [+0.017, +0.099]  P(diff<=0)=0.004
+rho(correct-ctrl) - rho(Shapira), deberta      : +0.095  95% CI [+0.005, +0.194]  P(diff<=0)=0.019
+rho(correct-ctrl) - rho(Shapira), openllama3b  : -0.009  95% CI [-0.099, +0.081]  P(diff<=0)=0.559
+rho(correct-ctrl) - rho(Shapira), skywork06    : +0.048  95% CI [-0.019, +0.117]  P(diff<=0)=0.084
+rho(correct-ctrl) - rho(Shapira), skywork17    : +0.060  95% CI [-0.008, +0.131]  P(diff<=0)=0.045

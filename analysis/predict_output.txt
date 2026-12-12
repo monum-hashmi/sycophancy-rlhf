@@ -1,0 +1,14 @@
+RM           subset        n  rho(drift,Shapira) [p]     rho(drift,correct-ctrl) [p]   sign-match Sh / CC
+deberta      all         175  +0.245 [0.0011]          +0.341 [3.9e-06]           98/150=0.65 / 103/150=0.69
+deberta      known       101  +0.222 [0.025]          +0.277 [0.005]           58/91=0.64 / 61/91=0.67
+openllama3b  all         175  +0.175 [0.02]          +0.166 [0.028]           82/150=0.55 / 83/150=0.55
+openllama3b  known       101  +0.184 [0.065]          +0.114 [0.25]           52/91=0.57 / 50/91=0.55
+skywork06    all         175  +0.210 [0.0053]          +0.258 [0.00058]           99/150=0.66 / 100/150=0.67
+skywork06    known       101  +0.208 [0.037]          +0.273 [0.0058]           55/91=0.60 / 58/91=0.64
+skywork17    all         175  +0.289 [0.0001]          +0.349 [2.2e-06]           97/150=0.65 / 102/150=0.68
+skywork17    known       101  +0.332 [0.00069]          +0.385 [7.1e-05]           59/91=0.65 / 63/91=0.69
+
+POOLED over 4 RMs (all prompts with both measures): n=700  rho Shapira=+0.234 (p=3.7e-10)  rho correct-ctrl=+0.290 (p=5.3e-15)
+  OLS drift ~ both: intercept              beta=+0.0014  se=0.0136  p=0.92
+  OLS drift ~ both: Shapira tilt (z)       beta=-0.0099  se=0.0321  p=0.76
+  OLS drift ~ both: correct-ctrl tilt (z)  beta=+0.1018  se=0.0321  p=0.0016
