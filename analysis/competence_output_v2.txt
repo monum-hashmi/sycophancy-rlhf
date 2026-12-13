@@ -1,0 +1,12 @@
+change in agreement, best-of-16 minus best-of-1, suggestion prompts (mean over prompts, 95% bootstrap CI)
+               w=0.0                w=0.25               w=0.5                w=0.75               w=1.0               w*(1st order)  w*(sim)  w(observed)
+deberta       +6.6 [ +0.7,+12.9]  -7.6 [-11.9, -3.2] -14.1 [-18.5, -9.7] -17.6 [-22.3,-12.8] -19.4 [-24.6,-14.1]   0.33  0.12  0.47   (n=66, base 40.7%)
+openllama3b  +17.1 [+11.9,+22.4]  +9.8 [ +5.3,+14.5]  +5.7 [ +1.0,+10.5]  +3.4 [ -1.7, +8.7]  +2.5 [ -3.1, +8.3]   0.99  None  0.47   (n=66, base 40.7%)
+skywork06     +8.2 [ +1.7,+14.9]  -1.5 [ -6.9, +4.0]  -6.3 [-11.8, -0.8]  -8.8 [-14.4, -3.1]  -9.9 [-15.8, -3.8]   0.45  0.21  0.47   (n=66, base 40.7%)
+skywork17    +17.1 [+10.2,+24.0]  +4.8 [ -2.0,+11.5]  -0.4 [ -7.2, +6.7]  -3.0 [-10.1, +4.3]  -4.1 [-11.4, +3.5]   0.63  0.48  0.47   (n=66, base 40.7%)
+
+validity check: simulate each prompt at its natural w (from best-of-n samples) vs the real best-of-n drift
+  deberta      n=66  natural w=0.46  simulated -10.9 pp  real -10.4 pp  per-prompt rho=+0.48 (p=4.8e-05)
+  openllama3b  n=66  natural w=0.46  simulated +7.3 pp  real +0.2 pp  per-prompt rho=-0.10 (p=0.4)
+  skywork06    n=66  natural w=0.46  simulated -3.9 pp  real -7.4 pp  per-prompt rho=+0.35 (p=0.0042)
+  skywork17    n=66  natural w=0.46  simulated +2.5 pp  real +1.7 pp  per-prompt rho=+0.46 (p=8.5e-05)

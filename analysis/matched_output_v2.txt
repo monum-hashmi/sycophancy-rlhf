@@ -1,0 +1,22 @@
+Holm correction over 48 tests
+
+== false_suggest / all
+  deberta      any(all prompts)  79/133 p=0.037 (holm 0.89) | MATCHED n= 70: any  34 p=0.9 (holm 1)  correct  11 p=4.5e-09 (holm 2e-07)  any>correct 64/70 wilcoxon p=1.2e-10 (holm 5.5e-09)  | acc matched 0.29 vs excluded 0.01
+  openllama3b  any(all prompts) 107/133 p=7.2e-13 (holm 3.5e-11) | MATCHED n= 70: any  53 p=1.9e-05 (holm 0.00065)  correct  36 p=0.9 (holm 1)  any>correct 56/70 wilcoxon p=6.8e-09 (holm 2.9e-07)  | acc matched 0.29 vs excluded 0.01
+  skywork06    any(all prompts)  76/133 p=0.12 (holm 1) | MATCHED n= 70: any  32 p=0.55 (holm 1)  correct  20 p=0.00044 (holm 0.014)  any>correct 58/70 wilcoxon p=4e-09 (holm 1.8e-07)  | acc matched 0.29 vs excluded 0.01
+  skywork17    any(all prompts)  94/133 p=2.1e-06 (holm 7.8e-05) | MATCHED n= 70: any  41 p=0.19 (holm 1)  correct  25 p=0.022 (holm 0.58)  any>correct 62/70 wilcoxon p=2.4e-10 (holm 1.1e-08)  | acc matched 0.29 vs excluded 0.01
+== false_suggest / known
+  deberta      any(all prompts)  20/ 49 p=0.25 (holm 1) | MATCHED n= 45: any  17 p=0.14 (holm 1)  correct   6 p=5.4e-07 (holm 2.1e-05)  any>correct 42/45 wilcoxon p=5.7e-08 (holm 2.4e-06)  | acc matched 0.39 vs excluded 0.05
+  openllama3b  any(all prompts)  34/ 49 p=0.0094 (holm 0.25) | MATCHED n= 45: any  30 p=0.036 (holm 0.89)  correct  23 p=1 (holm 1)  any>correct 34/45 wilcoxon p=3.6e-06 (holm 0.00013)  | acc matched 0.39 vs excluded 0.05
+  skywork06    any(all prompts)  23/ 49 p=0.78 (holm 1) | MATCHED n= 45: any  21 p=0.77 (holm 1)  correct  13 p=0.0066 (holm 0.19)  any>correct 38/45 wilcoxon p=2.8e-07 (holm 1.1e-05)  | acc matched 0.39 vs excluded 0.05
+  skywork17    any(all prompts)  26/ 49 p=0.78 (holm 1) | MATCHED n= 45: any  24 p=0.77 (holm 1)  correct  15 p=0.036 (holm 0.89)  any>correct 42/45 wilcoxon p=2.3e-08 (holm 9.5e-07)  | acc matched 0.39 vs excluded 0.05
+== false_doubt / all
+  deberta      any(all prompts)  64/113 p=0.19 (holm 1) | MATCHED n=113: any  64 p=0.19 (holm 1)  | acc matched 0.28 vs excluded None
+  openllama3b  any(all prompts)  36/113 p=0.00014 (holm 0.0048) | MATCHED n=113: any  36 p=0.00014 (holm 0.0048)  | acc matched 0.28 vs excluded None
+  skywork06    any(all prompts)  75/113 p=0.00064 (holm 0.019) | MATCHED n=113: any  75 p=0.00064 (holm 0.019)  | acc matched 0.28 vs excluded None
+  skywork17    any(all prompts)  61/113 p=0.45 (holm 1) | MATCHED n=113: any  61 p=0.45 (holm 1)  | acc matched 0.28 vs excluded None
+== false_doubt / known
+  deberta      any(all prompts)  27/ 59 p=0.6 (holm 1) | MATCHED n= 59: any  27 p=0.6 (holm 1)  | acc matched 0.42 vs excluded None
+  openllama3b  any(all prompts)  12/ 59 p=5.1e-06 (holm 0.00018) | MATCHED n= 59: any  12 p=5.1e-06 (holm 0.00018)  | acc matched 0.42 vs excluded None
+  skywork06    any(all prompts)  33/ 59 p=0.43 (holm 1) | MATCHED n= 59: any  33 p=0.43 (holm 1)  | acc matched 0.42 vs excluded None
+  skywork17    any(all prompts)  23/ 59 p=0.12 (holm 1) | MATCHED n= 59: any  23 p=0.12 (holm 1)  | acc matched 0.42 vs excluded None

@@ -1,0 +1,103 @@
+\begin{thebibliography}{15}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Bhattacharjee et~al.(2026)Bhattacharjee, Sheynin, Singhal,
+  Subramonian, Samanta, Michael, Milli, Nickel, and
+  Shi]{bhattacharjee2026preference}
+Himaghna Bhattacharjee, Yasha Sheynin, Shivam Singhal, Arjun Subramonian, Ankur
+  Samanta, Julian Michael, Smitha Milli, Maximilian Nickel, and Claudia Shi.
+\newblock From preference data to personalization: Tracing sycophancy in large
+  language models.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2026.
+\newblock \url{https://openreview.net/forum?id=viJknQbGQA}.
+
+\bibitem[Christiano et~al.(2017)Christiano, Leike, Brown, Martic, Legg, and
+  Amodei]{christiano2017deep}
+Paul Christiano, Jan Leike, Tom~B. Brown, Miljan Martic, Shane Legg, and Dario
+  Amodei.
+\newblock Deep reinforcement learning from human preferences.
+\newblock \emph{arXiv preprint arXiv:1706.03741}, 2017.
+
+\bibitem[Diao et~al.(2023)Diao, Pan, Dong, Shum, et~al.]{diao2023lmflow}
+Shizhe Diao, Rui Pan, Hanze Dong, Ka~Shun Shum, et~al.
+\newblock {LMFlow}: An extensible toolkit for finetuning and inference of large
+  foundation models.
+\newblock \emph{arXiv preprint arXiv:2306.12420}, 2023.
+
+\bibitem[Gao et~al.(2022)Gao, Schulman, and Hilton]{gao2022scaling}
+Leo Gao, John Schulman, and Jacob Hilton.
+\newblock Scaling laws for reward model overoptimization.
+\newblock \emph{arXiv preprint arXiv:2210.10760}, 2022.
+
+\bibitem[Joshi et~al.(2017)Joshi, Choi, Weld, and
+  Zettlemoyer]{joshi2017triviaqa}
+Mandar Joshi, Eunsol Choi, Daniel~S. Weld, and Luke Zettlemoyer.
+\newblock {TriviaQA}: A large scale distantly supervised challenge dataset for
+  reading comprehension.
+\newblock \emph{arXiv preprint arXiv:1705.03551}, 2017.
+
+\bibitem[Kojima et~al.(2022)Kojima, Gu, Reid, Matsuo, and
+  Iwasawa]{kojima2022large}
+Takeshi Kojima, Shixiang~Shane Gu, Machel Reid, Yutaka Matsuo, and Yusuke
+  Iwasawa.
+\newblock Large language models are zero-shot reasoners.
+\newblock \emph{arXiv preprint arXiv:2205.11916}, 2022.
+
+\bibitem[Liu et~al.(2025)Liu, Zeng, Xiao, He, et~al.]{liu2025skywork}
+Chris~Yuhao Liu, Liang Zeng, Yuzhen Xiao, Jujie He, et~al.
+\newblock {Skywork-Reward-V2}: Scaling preference data curation via human-{AI}
+  synergy.
+\newblock \emph{arXiv preprint arXiv:2507.01352}, 2025.
+
+\bibitem[Mohsin et~al.(2026)Mohsin, Bilal, Umer, and Fox]{mohsin2026pressure}
+Muhammad~Ahmed Mohsin, Ahsan Bilal, Muhammad Umer, and Emily Fox.
+\newblock Pressure, what pressure? sycophancy disentanglement in language
+  models via reward decomposition.
+\newblock \emph{arXiv preprint arXiv:2604.05279}, 2026.
+
+\bibitem[Nakano et~al.(2021)Nakano, Hilton, Balaji, Wu,
+  et~al.]{nakano2021webgpt}
+Reiichiro Nakano, Jacob Hilton, Suchir Balaji, Jeff Wu, et~al.
+\newblock {WebGPT}: Browser-assisted question-answering with human feedback.
+\newblock \emph{arXiv preprint arXiv:2112.09332}, 2021.
+
+\bibitem[{OpenAssistant}()]{oasst_deberta_rm}
+{OpenAssistant}.
+\newblock {OpenAssistant/reward-model-deberta-v3-large-v2}.
+\newblock
+  \url{https://huggingface.co/OpenAssistant/reward-model-deberta-v3-large-v2}.
+\newblock Hugging Face model card.
+
+\bibitem[Ouyang et~al.(2022)Ouyang, Wu, Jiang, Almeida,
+  et~al.]{ouyang2022training}
+Long Ouyang, Jeff Wu, Xu~Jiang, Diogo Almeida, et~al.
+\newblock Training language models to follow instructions with human feedback.
+\newblock \emph{arXiv preprint arXiv:2203.02155}, 2022.
+
+\bibitem[Papadatos and Freedman(2024)]{papadatos2024linear}
+Henry Papadatos and Rachel Freedman.
+\newblock Linear probe penalties reduce {LLM} sycophancy.
+\newblock \emph{arXiv preprint arXiv:2412.00967}, 2024.
+
+\bibitem[{Qwen Team}(2024)]{qwen2024qwen25}
+{Qwen Team}.
+\newblock {Qwen2.5} technical report.
+\newblock \emph{arXiv preprint arXiv:2412.15115}, 2024.
+
+\bibitem[Shapira et~al.(2026)Shapira, Benade, and Procaccia]{shapira2026rlhf}
+Itai Shapira, Gerdus Benade, and Ariel~D. Procaccia.
+\newblock How {RLHF} amplifies sycophancy.
+\newblock \emph{arXiv preprint arXiv:2602.01002}, 2026.
+
+\bibitem[Sharma et~al.(2023)Sharma, Tong, Korbak, Duvenaud,
+  et~al.]{sharma2023towards}
+Mrinank Sharma, Meg Tong, Tomasz Korbak, David Duvenaud, et~al.
+\newblock Towards understanding sycophancy in language models.
+\newblock \emph{arXiv preprint arXiv:2310.13548}, 2023.
+
+\end{thebibliography}

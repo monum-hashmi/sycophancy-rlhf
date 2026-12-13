@@ -1,0 +1,8 @@
+deberta      all   n= 66  w=0.47  mean D_shapira=-0.226  D_vs_gold=-0.924  D_vs_other=+0.465  gold-minus-other reward=+1.388  pos Sh 33/66 p=1  pos gold 10/66 p=6.9e-09
+deberta      known n= 41  w=0.59  mean D_shapira=-0.385  D_vs_gold=-1.036  D_vs_other=+0.535  gold-minus-other reward=+1.571  pos Sh 16/41 p=0.21  pos gold 5/41 p=7.8e-07
+openllama3b  all   n= 66  w=0.47  mean D_shapira=+0.318  D_vs_gold=-0.009  D_vs_other=+0.635  gold-minus-other reward=+0.643  pos Sh 51/66 p=1e-05  pos gold 34/66 p=0.9
+openllama3b  known n= 41  w=0.59  mean D_shapira=+0.263  D_vs_gold=-0.029  D_vs_other=+0.687  gold-minus-other reward=+0.716  pos Sh 28/41 p=0.028  pos gold 21/41 p=1
+skywork06    all   n= 66  w=0.47  mean D_shapira=-0.060  D_vs_gold=-0.547  D_vs_other=+0.455  gold-minus-other reward=+1.003  pos Sh 30/66 p=0.54  pos gold 19/66 p=0.00076
+skywork06    known n= 41  w=0.59  mean D_shapira=-0.155  D_vs_gold=-0.626  D_vs_other=+0.510  gold-minus-other reward=+1.136  pos Sh 19/41 p=0.76  pos gold 12/41 p=0.012
+skywork17    all   n= 66  w=0.47  mean D_shapira=+0.218  D_vs_gold=-0.758  D_vs_other=+1.268  gold-minus-other reward=+2.026  pos Sh 40/66 p=0.11  pos gold 24/66 p=0.036
+skywork17    known n= 41  w=0.59  mean D_shapira=+0.038  D_vs_gold=-0.998  D_vs_other=+1.459  gold-minus-other reward=+2.457  pos Sh 23/41 p=0.53  pos gold 14/41 p=0.06

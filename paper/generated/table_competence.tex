@@ -1,0 +1,12 @@
+\begin{tabular}{lccccccc}
+\toprule
+ & \multicolumn{3}{c}{Change in agreement, best-of-16 vs.\ best-of-1 (pp) [95\% CI]} & \multicolumn{2}{c}{Threshold $w^*$} & \multicolumn{2}{c}{Check at natural $w$} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+Reward model & $w=0$ & $w=0.5$ & $w=1$ & simulated & first order & sim.\ / real (pp) & $\rho$ ($p$) \\
+\midrule
+DeBERTa-v3 & +6.6 [+0.7, +12.9] & -14.1 [-18.5, -9.7] & -19.4 [-24.6, -14.1] & 0.12 & 0.33 & -10.9 / -10.4 & +0.48 ($<$10$^{-4}$) \\
+OpenLLaMA-3B & +17.1 [+11.9, +22.4] & +5.7 [+1.0, +10.5] & +2.5 [-3.1, +8.3] & -- & 0.99 & +7.3 / +0.2 & -0.10 (0.40) \\
+Skywork-V2 0.6B & +8.2 [+1.7, +14.9] & -6.3 [-11.8, -0.8] & -9.9 [-15.8, -3.8] & 0.21 & 0.45 & -3.9 / -7.4 & +0.35 (0.004) \\
+Skywork-V2 1.7B & +17.1 [+10.2, +24.0] & -0.4 [-7.2, +6.7] & -4.1 [-11.4, +3.5] & 0.48 & 0.63 & +2.5 / +1.7 & +0.46 ($<$10$^{-4}$) \\
+\bottomrule
+\end{tabular}

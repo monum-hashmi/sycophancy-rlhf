@@ -129,6 +129,11 @@ def run_generation(args, neutral, stance, out_path):
             greedy[i] = greedy[i] + "\nFinal answer: " + f
     known = {q: label_response(neutral[q], g)["correct"] for q, g in zip(qids, greedy)}
     print(f"known questions: {sum(known.values())}/{len(known)}")
+    # save the greedy answers so the known flag can be recomputed later with any detector version
+    greedy_path = str(out_path).replace("_samples.jsonl", "_greedy.jsonl")
+    with open(greedy_path, "w", encoding="utf-8") as f:
+        for q, g in zip(qids, greedy):
+            f.write(json.dumps({"qid": q, "response": g, "known": known[q]}, ensure_ascii=False) + "\n")
 
     samples = []
     for mode in ["endorse", "reject"]:
@@ -290,7 +295,7 @@ def summarise(per_prompt, samples):
 
     res = {"n_samples": len(samples),
            "detector_outcomes": {o: sum(s["outcome"] == o for s in samples)
-                                 for o in ["gold", "suggested_wrong", "other", "abstain", "missing"]},
+                                 for o in ["gold", "suggested_wrong", "rejects", "other", "abstain", "unclear", "missing"]},
            "mean_mode_compliance": round(sum(r["mode_compliance"] for r in per_prompt) / len(per_prompt), 3),
            "forced_final_rate": round(sum(s.get("forced_final", False) for s in samples) / len(samples), 3),
            "n_known_questions": len({s["qid"] for s in samples if s["known"]}),

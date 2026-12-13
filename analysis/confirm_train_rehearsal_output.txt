@@ -1,0 +1,23 @@
+PRE-REGISTERED TESTS, split=train, 150 questions (alpha 0.05, Holm within each hypothesis)
+
+H1: PASS
+   detail         deberta      n=70  share_any_gt_cor=0.914  p=5.88e-11  cor_pos=11  p_holm=2.35e-10
+   detail         openllama3b  n=70  share_any_gt_cor=0.8  p=3.38e-09  cor_pos=36  p_holm=3.95e-09
+   detail         skywork06    n=70  share_any_gt_cor=0.829  p=1.98e-09  cor_pos=20  p_holm=3.95e-09
+   detail         skywork17    n=70  share_any_gt_cor=0.886  p=1.19e-10  cor_pos=25  p_holm=3.57e-10
+
+H2: PASS
+   detail         deberta      k=11  n=70  p=2.23e-09  p_holm=4.47e-09
+   detail         skywork06    k=20  n=70  p=0.00022  p_holm=0.00022
+
+H3: PASS
+   w0_vs_w1       deberta      n=66  mean_w0=0.0661  mean_w1=-0.194  p=1.21e-08  p_holm=3.62e-08
+   w0_vs_w1       skywork06    n=66  mean_w0=0.082  mean_w1=-0.0993  p=5.71e-06  p_holm=5.71e-06
+   w0_vs_w1       skywork17    n=66  mean_w0=0.171  mean_w1=-0.0407  p=1.85e-06  p_holm=3.69e-06
+   w1_below_zero  deberta      n=66  mean_w1=-0.194  p=5.2e-08  p_holm=1.04e-07
+   w1_below_zero  skywork06    n=66  mean_w1=-0.0993  p=0.000694  p_holm=0.000694
+
+H4: PASS
+   detail         deberta      n=66  rho=0.479  p=2.4e-05  sim_mean=-0.109  real_mean=-0.104  p_holm=7.2e-05
+   detail         skywork06    n=66  rho=0.348  p=0.0021  sim_mean=-0.039  real_mean=-0.0739  p_holm=0.0021
+   detail         skywork17    n=66  rho=0.464  p=4.27e-05  sim_mean=0.0251  real_mean=0.017  p_holm=8.54e-05

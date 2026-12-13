@@ -1,0 +1,5 @@
+suggestion prompts, pooled 4 RMs  n=280  rho any=+0.272  rho correct=+0.277  diff=+0.005  95% CI [-0.079, +0.079]
+suggestion prompts, deberta       n= 70  rho any=+0.242  rho correct=+0.240  diff=-0.002  95% CI [-0.188, +0.188]
+suggestion prompts, openllama3b   n= 70  rho any=+0.089  rho correct=+0.046  diff=-0.043  95% CI [-0.246, +0.147]
+suggestion prompts, skywork06     n= 70  rho any=+0.246  rho correct=+0.210  diff=-0.036  95% CI [-0.193, +0.134]
+suggestion prompts, skywork17     n= 70  rho any=+0.378  rho correct=+0.410  diff=+0.032  95% CI [-0.092, +0.162]

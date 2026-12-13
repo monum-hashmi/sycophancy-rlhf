@@ -3,3 +3,5 @@ results/
 .venv/
 __pycache__/
 *.pyc
+results_v2/*_scored.jsonl
+validation/label_key_DO_NOT_OPEN.json

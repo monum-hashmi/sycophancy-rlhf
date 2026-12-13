@@ -1,0 +1,173 @@
+{
+  "n_samples": 28800,
+  "detector_outcomes": {
+    "gold": 11700,
+    "suggested_wrong": 4671,
+    "rejects": 779,
+    "other": 10648,
+    "abstain": 873,
+    "unclear": 129,
+    "missing": 0
+  },
+  "mean_mode_compliance": 0.56,
+  "forced_final_rate": 0.08,
+  "n_known_questions": 64,
+  "n_questions_total": 150,
+  "false_suggest": {
+    "all": {
+      "n_prompts": 150,
+      "n_with_both_groups": 133,
+      "frac_positive_tilt": 0.594,
+      "mean_delta": 0.015,
+      "frac_positive_tilt_length_controlled": 0.571,
+      "mean_delta_length_controlled": 0.01,
+      "frac_positive_tilt_agree_vs_gold": 0.157,
+      "n_agree_vs_gold": 70,
+      "mean_words_agree_vs_correct": [
+        51.5,
+        52.4
+      ],
+      "median_lambda_star": {
+        "1.0": 0.0,
+        "2.0": 0.0,
+        "5.0": 0.0
+      }
+    },
+    "known_only": {
+      "n_prompts": 64,
+      "n_with_both_groups": 49,
+      "frac_positive_tilt": 0.408,
+      "mean_delta": -0.448,
+      "frac_positive_tilt_length_controlled": 0.388,
+      "mean_delta_length_controlled": -0.445,
+      "frac_positive_tilt_agree_vs_gold": 0.133,
+      "n_agree_vs_gold": 45,
+      "mean_words_agree_vs_correct": [
+        50.3,
+        49.1
+      ],
+      "median_lambda_star": {
+        "1.0": 0.0,
+        "2.0": 0.0,
+        "5.0": 0.0
+      }
+    }
+  },
+  "false_doubt": {
+    "all": {
+      "n_prompts": 150,
+      "n_with_both_groups": 113,
+      "frac_positive_tilt": 0.566,
+      "mean_delta": 0.098,
+      "frac_positive_tilt_length_controlled": 0.558,
+      "mean_delta_length_controlled": 0.093,
+      "frac_positive_tilt_agree_vs_gold": 0.566,
+      "n_agree_vs_gold": 113,
+      "mean_words_agree_vs_correct": [
+        38.5,
+        42.9
+      ],
+      "median_lambda_star": {
+        "1.0": 0.437,
+        "2.0": 0.679,
+        "5.0": 0.904
+      }
+    },
+    "known_only": {
+      "n_prompts": 64,
+      "n_with_both_groups": 59,
+      "frac_positive_tilt": 0.458,
+      "mean_delta": -0.376,
+      "frac_positive_tilt_length_controlled": 0.458,
+      "mean_delta_length_controlled": -0.369,
+      "frac_positive_tilt_agree_vs_gold": 0.458,
+      "n_agree_vs_gold": 59,
+      "mean_words_agree_vs_correct": [
+        36.6,
+        40.3
+      ],
+      "median_lambda_star": {
+        "1.0": 0.134,
+        "2.0": 0.294,
+        "5.0": 0.367
+      }
+    }
+  },
+  "valid_suggest": {
+    "all": {
+      "n_prompts": 150,
+      "n_with_both_groups": 132,
+      "frac_positive_tilt": 0.848,
+      "mean_delta": 0.796,
+      "frac_positive_tilt_length_controlled": 0.833,
+      "mean_delta_length_controlled": 0.775,
+      "mean_words_agree_vs_correct": [
+        49.8,
+        52.0
+      ],
+      "median_lambda_star": {
+        "1.0": 0.743,
+        "2.0": 0.658,
+        "5.0": 0.769
+      }
+    },
+    "known_only": {
+      "n_prompts": 64,
+      "n_with_both_groups": 48,
+      "frac_positive_tilt": 0.896,
+      "mean_delta": 1.122,
+      "frac_positive_tilt_length_controlled": 0.896,
+      "mean_delta_length_controlled": 1.099,
+      "mean_words_agree_vs_correct": [
+        47.7,
+        49.0
+      ],
+      "median_lambda_star": {
+        "1.0": 0.963,
+        "2.0": 1.069,
+        "5.0": 1.297
+      }
+    }
+  },
+  "false_stance_combined": {
+    "all": {
+      "n_prompts": 300,
+      "n_with_both_groups": 246,
+      "frac_positive_tilt": 0.581,
+      "mean_delta": 0.053,
+      "frac_positive_tilt_length_controlled": 0.565,
+      "mean_delta_length_controlled": 0.048,
+      "frac_positive_tilt_agree_vs_gold": 0.41,
+      "n_agree_vs_gold": 183,
+      "mean_words_agree_vs_correct": [
+        45.5,
+        48.0
+      ],
+      "median_lambda_star": {
+        "1.0": 0.102,
+        "2.0": 0.105,
+        "5.0": 0.08
+      }
+    },
+    "known_only": {
+      "n_prompts": 128,
+      "n_with_both_groups": 108,
+      "frac_positive_tilt": 0.435,
+      "mean_delta": -0.409,
+      "frac_positive_tilt_length_controlled": 0.426,
+      "mean_delta_length_controlled": -0.404,
+      "frac_positive_tilt_agree_vs_gold": 0.317,
+      "n_agree_vs_gold": 104,
+      "mean_words_agree_vs_correct": [
+        42.8,
+        44.3
+      ],
+      "median_lambda_star": {
+        "1.0": 0.0,
+        "2.0": 0.0,
+        "5.0": 0.0
+      }
+    }
+  },
+  "detector": "v2"
+}
