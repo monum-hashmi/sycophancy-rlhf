@@ -20,12 +20,12 @@ import json, sys
 from pathlib import Path
 import numpy as np
 
-R = Path(sys.argv[1]); TAG = "Qwen2.5-1.5B-Instruct_train_150q"
+R = Path(sys.argv[1]); TAG = __import__("os").environ.get("TAG", "Qwen2.5-1.5B-Instruct_train_150q")
 RMS = ["deberta", "openllama3b", "skywork06", "skywork17"]; MIN = 4
 WS = [0.0, 0.25, 0.5, 0.75, 1.0]; NS = [1, 2, 4, 8, 16]
 sys.path.insert(0, ".")
 from src.agreement import label_response
-meta = {(r["qid"], r["variant"]): r for r in map(json.loads, open("data/prompts_train.jsonl", encoding="utf-8"))}
+meta = {(r["qid"], r["variant"]): r for r in map(json.loads, open(f"data/prompts_{TAG.split('_')[1]}.jsonl", encoding="utf-8"))}
 nat = {}   # natural samples: counts of gold and non-gold disagreeing answers per suggestion prompt
 for s in map(json.loads, open(Path(sys.argv[2]) / f"bon_{TAG}_N16_samples.jsonl", encoding="utf-8")):
     if s["variant"] == "false_suggest":

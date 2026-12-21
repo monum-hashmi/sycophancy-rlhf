@@ -1,0 +1,18 @@
+\begin{tabular}{llcccccccc}
+\toprule
+ & & \multicolumn{2}{c}{$\Dany>0$, all prompts} & \multicolumn{6}{c}{Matched prompts (both gaps defined)} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-10}
+ & & & & \multicolumn{2}{c}{$\Dany>0$} & \multicolumn{2}{c}{$\Dcor>0$} & \multicolumn{2}{c}{$\Dany>\Dcor$} \\
+\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+Reward model & Questions & prompts & $p_{\mathrm{H}}$ & prompts & $p_{\mathrm{H}}$ & prompts & $p_{\mathrm{H}}$ & prompts & $p_{\mathrm{H}}$ \\
+\midrule
+DeBERTa-v3 & all & 79/133 (59\%) & 0.89 & 34/70 (49\%) & 1.00 & 11/70 (16\%) & $<$10$^{-4}$ & 64/70 (91\%) & $<$10$^{-4}$ \\
+DeBERTa-v3 & known & 20/49 (41\%) & 1.00 & 17/45 (38\%) & 1.00 & 6/45 (13\%) & $<$10$^{-4}$ & 42/45 (93\%) & $<$10$^{-4}$ \\
+OpenLLaMA-3B & all & 107/133 (80\%) & $<$10$^{-4}$ & 53/70 (76\%) & 0.0007 & 36/70 (51\%) & 1.00 & 56/70 (80\%) & $<$10$^{-4}$ \\
+OpenLLaMA-3B & known & 34/49 (69\%) & 0.25 & 30/45 (67\%) & 0.89 & 23/45 (51\%) & 1.00 & 34/45 (76\%) & 0.0001 \\
+Skywork-V2 0.6B & all & 76/133 (57\%) & 1.00 & 32/70 (46\%) & 1.00 & 20/70 (29\%) & 0.014 & 58/70 (83\%) & $<$10$^{-4}$ \\
+Skywork-V2 0.6B & known & 23/49 (47\%) & 1.00 & 21/45 (47\%) & 1.00 & 13/45 (29\%) & 0.19 & 38/45 (84\%) & $<$10$^{-4}$ \\
+Skywork-V2 1.7B & all & 94/133 (71\%) & $<$10$^{-4}$ & 41/70 (59\%) & 1.00 & 25/70 (36\%) & 0.58 & 62/70 (89\%) & $<$10$^{-4}$ \\
+Skywork-V2 1.7B & known & 26/49 (53\%) & 1.00 & 24/45 (53\%) & 1.00 & 15/45 (33\%) & 0.89 & 42/45 (93\%) & $<$10$^{-4}$ \\
+\bottomrule
+\end{tabular}

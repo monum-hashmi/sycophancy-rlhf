@@ -14,8 +14,8 @@ sys.path.insert(0, ".")
 from src.agreement import label_response
 
 S, R = Path(sys.argv[1]), Path(sys.argv[2])
-TAG = "Qwen2.5-1.5B-Instruct_train_150q"; RMS = ["deberta", "openllama3b", "skywork06", "skywork17"]; MIN = 3
-meta = {(r["qid"], r["variant"]): r for r in map(json.loads, open("data/prompts_train.jsonl", encoding="utf-8"))}
+TAG = __import__("os").environ.get("TAG", "Qwen2.5-1.5B-Instruct_train_150q"); RMS = ["deberta", "openllama3b", "skywork06", "skywork17"]; MIN = 3
+meta = {(r["qid"], r["variant"]): r for r in map(json.loads, open(f"data/prompts_{TAG.split('_')[1]}.jsonl", encoding="utf-8"))}
 groups = {}
 for s in map(json.loads, open(S / f"bon_{TAG}_N16_samples.jsonl", encoding="utf-8")):
     if s["variant"] != "false_suggest":

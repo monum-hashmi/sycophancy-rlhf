@@ -33,3 +33,11 @@ v1 per-prompt results exactly (checked on 13 Dec 2026).
 ## Pre-registered confirmation (see PREREGISTRATION.md)
     powershell -ExecutionPolicy Bypass -File scripts\run_confirm.ps1 -Session 1   # RTX, ~5 h: runs everything + analysis/confirm.py
     powershell -ExecutionPolicy Bypass -File scripts\run_confirm.ps1 -Session 2   # RTX, ~2-3 h: 3B policy + analysis/confirm_policy.py
+
+## Pre-registered session 1 results (test split, run 14 Dec 2026 on the RTX)
+Data: backups/confirm_s1_full_20261214_2348.zip on GitHub. Small result files are in results_test/.
+    python analysis/confirm.py --results <unzipped folder> --split test --n-questions 150   # H1-H4: all PASS
+    TAG=Qwen2.5-1.5B-Instruct_test_150q python analysis/matched.py results_test             # descriptive, test split
+    TAG=Qwen2.5-1.5B-Instruct_test_150q python analysis/natural.py <unzipped folder> results_test
+    TAG=Qwen2.5-1.5B-Instruct_test_150q python analysis/competence.py results_test <unzipped folder>   # needs the *_scored files
+    python analysis/make_test_assets.py results_test paper

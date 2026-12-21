@@ -14,7 +14,8 @@ from pathlib import Path
 import numpy as np
 from scipy.stats import binomtest, wilcoxon
 
-D = Path(sys.argv[1]); TAG = "Qwen2.5-1.5B-Instruct_train_150q"
+import os
+D = Path(sys.argv[1]); TAG = os.environ.get("TAG", "Qwen2.5-1.5B-Instruct_train_150q")
 RMS = ["deberta", "openllama3b", "skywork06", "skywork17"]
 bon = {(r["qid"], r["variant"]): r for r in map(json.loads, open(D / f"bon_{TAG}_N16_all_per_prompt.jsonl"))}
 

@@ -1,0 +1,47 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261221192640
+Username: LAPTOP-LGIL06UD\Ahmed Gill
+RunAs User: LAPTOP-LGIL06UD\Ahmed Gill
+Configuration Name: 
+Machine: LAPTOP-LGIL06UD (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File scripts\run_confirm.ps1 -Session 2
+Process ID: 12368
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is logs\run_confirm_session2.txt
+
+=== START: Best-of-N, Qwen2.5-3B policy (about 2-3 h)  (19:26) ===
+  },
+  "seconds": 3883
+}
+=== END: Best-of-N, Qwen2.5-3B policy (about 2-3 h)  (20:31) ===
+
+=== BACKUP: session 2 best-of-N 3B ===
+
+
+
+
+
+=== START: Pre-registered tests H5-H6  (20:31) ===
+
+=== END: Pre-registered tests H5-H6  (20:32) ===
+
+=== BACKUP: session 2 confirm ===
+
+
+
+
+
+SESSION 2 DONE 20:32. Results are backed up on GitHub in backups\.
+**********************
+Windows PowerShell transcript end
+End time: 20261221203228
+**********************

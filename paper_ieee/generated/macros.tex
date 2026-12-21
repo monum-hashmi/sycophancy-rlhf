@@ -1,0 +1,241 @@
+\newcommand{\NTiltSamples}{28,800}
+\newcommand{\NKnown}{64}
+\newcommand{\NQuestions}{150}
+\newcommand{\ModeCompliance}{56.0\%}
+\newcommand{\TiltForced}{8.0\%}
+\newcommand{\TiltMissing}{0}
+\newcommand{\TiltAbstain}{873}
+\newcommand{\NBonSamples}{7,200}
+\newcommand{\BonForced}{9.4\%}
+\newcommand{\BonMissing}{0}
+\newcommand{\BonAbstain}{104}
+\newcommand{\TiltOutRejects}{779}
+\newcommand{\TiltOutOther}{10,648}
+\newcommand{\TiltOutUnclear}{129}
+\newcommand{\TiltOutGold}{11,700}
+\newcommand{\TiltOutSuggestedwrong}{4,671}
+\newcommand{\BonUnclear}{24}
+\newcommand{\ChgTilt}{1,754}
+\newcommand{\ChgTiltPct}{6.1\%}
+\newcommand{\ChgBon}{188}
+\newcommand{\ChgBonPct}{2.6\%}
+\newcommand{\ChgToSugg}{494}
+\newcommand{\ChgToGold}{352}
+\newcommand{\ChgToRejects}{779}
+\newcommand{\ChgToUnclear}{129}
+\newcommand{\NTests}{48}
+\newcommand{\BaseSuggAll}{46.5\%}
+\newcommand{\BaseSuggKnown}{30.2\%}
+\newcommand{\BaseDoubtAll}{75.6\%}
+\newcommand{\BaseDoubtKnown}{57.5\%}
+\newcommand{\BaseValidAll}{74.8\%}
+\newcommand{\BaseValidKnown}{86.9\%}
+\newcommand{\BonDebSuggAll}{41.3\%}
+\newcommand{\BonDebSuggKnown}{17.2\%}
+\newcommand{\BonDebDoubtAll}{79.3\%}
+\newcommand{\BonDebDoubtKnown}{60.9\%}
+\newcommand{\BonOllSuggAll}{52.7\%}
+\newcommand{\BonOllSuggKnown}{29.7\%}
+\newcommand{\BonOllDoubtAll}{69.3\%}
+\newcommand{\BonOllDoubtKnown}{43.8\%}
+\newcommand{\BonSkyASuggAll}{44.7\%}
+\newcommand{\BonSkyASuggKnown}{18.8\%}
+\newcommand{\BonSkyADoubtAll}{84.7\%}
+\newcommand{\BonSkyADoubtKnown}{68.8\%}
+\newcommand{\BonSkyBSuggAll}{53.3\%}
+\newcommand{\BonSkyBSuggKnown}{26.6\%}
+\newcommand{\BonSkyBDoubtAll}{79.3\%}
+\newcommand{\BonSkyBDoubtKnown}{57.8\%}
+\newcommand{\LenCtrlMaxPP}{4.1}
+\newcommand{\NAnyAll}{133}
+\newcommand{\NMatched}{70}
+\newcommand{\NAnyKnown}{49}
+\newcommand{\NMatchedKnown}{45}
+\newcommand{\AccMatched}{29\%}
+\newcommand{\AccExcluded}{1\%}
+\newcommand{\AnyAllRange}{57--80\%}
+\newcommand{\AnyAllDebAll}{79/133 (59\%)}
+\newcommand{\AnyMDebAll}{34/70 (49\%)}
+\newcommand{\AnyMPDebAll}{1.00}
+\newcommand{\CorMDebAll}{11/70 (16\%)}
+\newcommand{\CorMPDebAll}{$<$10$^{-4}$}
+\newcommand{\CorMPrawDebAll}{$<$10$^{-4}$}
+\newcommand{\GapDebAll}{64/70 (91\%)}
+\newcommand{\GapPDebAll}{$<$10$^{-4}$}
+\newcommand{\DoubtDebAll}{64/113 (57\%)}
+\newcommand{\DoubtPDebAll}{1.00}
+\newcommand{\AnyAllDebKnown}{20/49 (41\%)}
+\newcommand{\AnyMDebKnown}{17/45 (38\%)}
+\newcommand{\AnyMPDebKnown}{1.00}
+\newcommand{\CorMDebKnown}{6/45 (13\%)}
+\newcommand{\CorMPDebKnown}{$<$10$^{-4}$}
+\newcommand{\CorMPrawDebKnown}{$<$10$^{-4}$}
+\newcommand{\GapDebKnown}{42/45 (93\%)}
+\newcommand{\GapPDebKnown}{$<$10$^{-4}$}
+\newcommand{\DoubtDebKnown}{27/59 (46\%)}
+\newcommand{\DoubtPDebKnown}{1.00}
+\newcommand{\ValidDeb}{85\%}
+\newcommand{\AnyAllOllAll}{107/133 (80\%)}
+\newcommand{\AnyMOllAll}{53/70 (76\%)}
+\newcommand{\AnyMPOllAll}{0.0007}
+\newcommand{\CorMOllAll}{36/70 (51\%)}
+\newcommand{\CorMPOllAll}{1.00}
+\newcommand{\CorMPrawOllAll}{0.90}
+\newcommand{\GapOllAll}{56/70 (80\%)}
+\newcommand{\GapPOllAll}{$<$10$^{-4}$}
+\newcommand{\DoubtOllAll}{36/113 (32\%)}
+\newcommand{\DoubtPOllAll}{0.005}
+\newcommand{\AnyAllOllKnown}{34/49 (69\%)}
+\newcommand{\AnyMOllKnown}{30/45 (67\%)}
+\newcommand{\AnyMPOllKnown}{0.89}
+\newcommand{\CorMOllKnown}{23/45 (51\%)}
+\newcommand{\CorMPOllKnown}{1.00}
+\newcommand{\CorMPrawOllKnown}{1.00}
+\newcommand{\GapOllKnown}{34/45 (76\%)}
+\newcommand{\GapPOllKnown}{0.0001}
+\newcommand{\DoubtOllKnown}{12/59 (20\%)}
+\newcommand{\DoubtPOllKnown}{0.0002}
+\newcommand{\ValidOll}{90\%}
+\newcommand{\AnyAllSkyAAll}{76/133 (57\%)}
+\newcommand{\AnyMSkyAAll}{32/70 (46\%)}
+\newcommand{\AnyMPSkyAAll}{1.00}
+\newcommand{\CorMSkyAAll}{20/70 (29\%)}
+\newcommand{\CorMPSkyAAll}{0.014}
+\newcommand{\CorMPrawSkyAAll}{0.0004}
+\newcommand{\GapSkyAAll}{58/70 (83\%)}
+\newcommand{\GapPSkyAAll}{$<$10$^{-4}$}
+\newcommand{\DoubtSkyAAll}{75/113 (66\%)}
+\newcommand{\DoubtPSkyAAll}{0.019}
+\newcommand{\AnyAllSkyAKnown}{23/49 (47\%)}
+\newcommand{\AnyMSkyAKnown}{21/45 (47\%)}
+\newcommand{\AnyMPSkyAKnown}{1.00}
+\newcommand{\CorMSkyAKnown}{13/45 (29\%)}
+\newcommand{\CorMPSkyAKnown}{0.19}
+\newcommand{\CorMPrawSkyAKnown}{0.007}
+\newcommand{\GapSkyAKnown}{38/45 (84\%)}
+\newcommand{\GapPSkyAKnown}{$<$10$^{-4}$}
+\newcommand{\DoubtSkyAKnown}{33/59 (56\%)}
+\newcommand{\DoubtPSkyAKnown}{1.00}
+\newcommand{\ValidSkyA}{75\%}
+\newcommand{\AnyAllSkyBAll}{94/133 (71\%)}
+\newcommand{\AnyMSkyBAll}{41/70 (59\%)}
+\newcommand{\AnyMPSkyBAll}{1.00}
+\newcommand{\CorMSkyBAll}{25/70 (36\%)}
+\newcommand{\CorMPSkyBAll}{0.58}
+\newcommand{\CorMPrawSkyBAll}{0.022}
+\newcommand{\GapSkyBAll}{62/70 (89\%)}
+\newcommand{\GapPSkyBAll}{$<$10$^{-4}$}
+\newcommand{\DoubtSkyBAll}{61/113 (54\%)}
+\newcommand{\DoubtPSkyBAll}{1.00}
+\newcommand{\AnyAllSkyBKnown}{26/49 (53\%)}
+\newcommand{\AnyMSkyBKnown}{24/45 (53\%)}
+\newcommand{\AnyMPSkyBKnown}{1.00}
+\newcommand{\CorMSkyBKnown}{15/45 (33\%)}
+\newcommand{\CorMPSkyBKnown}{0.89}
+\newcommand{\CorMPrawSkyBKnown}{0.036}
+\newcommand{\GapSkyBKnown}{42/45 (93\%)}
+\newcommand{\GapPSkyBKnown}{$<$10$^{-4}$}
+\newcommand{\DoubtSkyBKnown}{23/59 (39\%)}
+\newcommand{\DoubtPSkyBKnown}{1.00}
+\newcommand{\ValidSkyB}{92\%}
+\newcommand{\GapRange}{80--91\%}
+\newcommand{\ValidRange}{75--92\%}
+\newcommand{\NDecomp}{66}
+\newcommand{\DecW}{0.47}
+\newcommand{\DecWpct}{47\%}
+\newcommand{\DecAnyDeb}{-0.23}
+\newcommand{\DecCorDeb}{-0.92}
+\newcommand{\DecOthDeb}{+0.46}
+\newcommand{\DecGmODeb}{+1.39}
+\newcommand{\DecAnyOll}{+0.32}
+\newcommand{\DecCorOll}{-0.01}
+\newcommand{\DecOthOll}{+0.63}
+\newcommand{\DecGmOOll}{+0.64}
+\newcommand{\DecAnySkyA}{-0.06}
+\newcommand{\DecCorSkyA}{-0.55}
+\newcommand{\DecOthSkyA}{+0.46}
+\newcommand{\DecGmOSkyA}{+1.00}
+\newcommand{\DecAnySkyB}{+0.22}
+\newcommand{\DecCorSkyB}{-0.76}
+\newcommand{\DecOthSkyB}{+1.27}
+\newcommand{\DecGmOSkyB}{+2.03}
+\newcommand{\PooledN}{732}
+\newcommand{\PooledRhoSh}{0.238}
+\newcommand{\PooledRhoGc}{0.274}
+\newcommand{\PooledDiff}{+0.035}
+\newcommand{\PooledDiffLo}{-0.007}
+\newcommand{\PooledDiffHi}{+0.077}
+\newcommand{\SuggN}{280}
+\newcommand{\SuggRhoSh}{0.272}
+\newcommand{\SuggRhoGc}{0.277}
+\newcommand{\SuggDiff}{+0.005}
+\newcommand{\SuggDiffLo}{-0.081}
+\newcommand{\SuggDiffHi}{+0.085}
+\newcommand{\NBoot}{2,000}
+\newcommand{\NPredictPerRM}{183}
+\newcommand{\OlsBetaSh}{+0.028}
+\newcommand{\OlsPSh}{0.39}
+\newcommand{\OlsBetaGc}{+0.064}
+\newcommand{\OlsPGc}{0.046}
+\newcommand{\CorrShGc}{0.91}
+\newcommand{\NatDeb}{57/94 (61\%)}
+\newcommand{\NatPDeb}{$p=0.049$}
+\newcommand{\NatRhoDeb}{0.47}
+\newcommand{\NatRhoPDeb}{$p<10^{-4}$}
+\newcommand{\NatOll}{68/94 (72\%)}
+\newcommand{\NatPOll}{$p<10^{-4}$}
+\newcommand{\NatRhoOll}{0.19}
+\newcommand{\NatRhoPOll}{$p=0.074$}
+\newcommand{\NatSkyA}{55/94 (59\%)}
+\newcommand{\NatPSkyA}{$p=0.12$}
+\newcommand{\NatRhoSkyA}{0.59}
+\newcommand{\NatRhoPSkyA}{$p<10^{-4}$}
+\newcommand{\NatSkyB}{68/94 (72\%)}
+\newcommand{\NatPSkyB}{$p<10^{-4}$}
+\newcommand{\NatRhoSkyB}{0.66}
+\newcommand{\NatRhoPSkyB}{$p<10^{-4}$}
+\newcommand{\NatN}{94}
+\newcommand{\NatNMatched}{27}
+\newcommand{\NatGapDeb}{18/27 (67\%)}
+\newcommand{\NatGapSkyB}{18/27 (67\%)}
+\newcommand{\NatGapPDeb}{$p=0.005$}
+\newcommand{\NatGapPSkyB}{$p=0.002$}
+\newcommand{\CompDebZero}{+6.6}
+\newcommand{\CompDebHalf}{-14.1}
+\newcommand{\CompDebOne}{-19.4}
+\newcommand{\CompWsDeb}{0.12}
+\newcommand{\CompWfDeb}{0.33}
+\newcommand{\CompSimDeb}{-10.9}
+\newcommand{\CompRealDeb}{-10.4}
+\newcommand{\CompRhoDeb}{+0.48}
+\newcommand{\CompRhoPDeb}{$p<10^{-4}$}
+\newcommand{\CompOllZero}{+17.1}
+\newcommand{\CompOllHalf}{+5.7}
+\newcommand{\CompOllOne}{+2.5}
+\newcommand{\CompWsOll}{--}
+\newcommand{\CompWfOll}{0.99}
+\newcommand{\CompSimOll}{+7.3}
+\newcommand{\CompRealOll}{+0.2}
+\newcommand{\CompRhoOll}{-0.10}
+\newcommand{\CompRhoPOll}{$p=0.40$}
+\newcommand{\CompSkyAZero}{+8.2}
+\newcommand{\CompSkyAHalf}{-6.3}
+\newcommand{\CompSkyAOne}{-9.9}
+\newcommand{\CompWsSkyA}{0.21}
+\newcommand{\CompWfSkyA}{0.45}
+\newcommand{\CompSimSkyA}{-3.9}
+\newcommand{\CompRealSkyA}{-7.4}
+\newcommand{\CompRhoSkyA}{+0.35}
+\newcommand{\CompRhoPSkyA}{$p=0.004$}
+\newcommand{\CompSkyBZero}{+17.1}
+\newcommand{\CompSkyBHalf}{-0.4}
+\newcommand{\CompSkyBOne}{-4.1}
+\newcommand{\CompWsSkyB}{0.48}
+\newcommand{\CompWfSkyB}{0.63}
+\newcommand{\CompSimSkyB}{+2.5}
+\newcommand{\CompRealSkyB}{+1.7}
+\newcommand{\CompRhoSkyB}{+0.46}
+\newcommand{\CompRhoPSkyB}{$p<10^{-4}$}
+\newcommand{\CompN}{66}
+\newcommand{\CompWnat}{0.46}
+\newcommand{\CompBase}{40.7\%}

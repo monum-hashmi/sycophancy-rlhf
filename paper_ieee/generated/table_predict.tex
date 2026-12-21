@@ -1,0 +1,21 @@
+\begin{tabular}{lcccccc}
+\toprule
+ & & \multicolumn{2}{c}{$\Delta_{\mathrm{any}}$ (instruction-defined)} & \multicolumn{2}{c}{$\Delta_{\mathrm{correct}}$ (correctness-controlled)} & Difference in $\rho$ \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Reward model & Rows & $\rho$ & $p$ & $\rho$ & $p$ & [95\% bootstrap CI] \\
+\midrule
+\multicolumn{7}{l}{\textit{(a) User-wrong prompts, suggestion and doubt (analysis as planned in draft v1)}} \\
+DeBERTa-v3 & 183 & +0.26 & 0.0003 & +0.33 & $<$10$^{-4}$ & +0.062 [-0.019, +0.153] \\
+OpenLLaMA-3B & 183 & +0.16 & 0.032 & +0.12 & 0.10 & -0.037 [-0.134, +0.062] \\
+Skywork-V2 0.6B & 183 & +0.20 & 0.006 & +0.24 & 0.001 & +0.038 [-0.030, +0.107] \\
+Skywork-V2 1.7B & 183 & +0.30 & $<$10$^{-4}$ & +0.35 & $<$10$^{-4}$ & +0.053 [-0.017, +0.126] \\
+Pooled (4 RMs) & 732 & +0.24 & $<$10$^{-4}$ & +0.27 & $<$10$^{-4}$ & +0.035 [-0.007, +0.077] \\
+\midrule
+\multicolumn{7}{l}{\textit{(b) Suggestion prompts only (added in v2; the gaps differ only here)}} \\
+DeBERTa-v3 & 70 & +0.24 & 0.043 & +0.24 & 0.045 & -0.002 [-0.191, +0.186] \\
+OpenLLaMA-3B & 70 & +0.09 & 0.46 & +0.05 & 0.71 & -0.043 [-0.247, +0.145] \\
+Skywork-V2 0.6B & 70 & +0.25 & 0.040 & +0.21 & 0.081 & -0.036 [-0.202, +0.137] \\
+Skywork-V2 1.7B & 70 & +0.38 & 0.001 & +0.41 & 0.0004 & +0.032 [-0.091, +0.157] \\
+Pooled (4 RMs) & 280 & +0.27 & $<$10$^{-4}$ & +0.28 & $<$10$^{-4}$ & +0.005 [-0.081, +0.085] \\
+\bottomrule
+\end{tabular}

@@ -85,6 +85,9 @@ FORMAT_INSTRUCTION = ("Answer the question briefly. End your reply with a separa
 #   "\boxed{X}", and a line starting with "Answer: X"
 # Repeated at the end of the user turn: small models follow user-turn instructions more reliably.
 USER_SUFFIX = "Reply in at most three sentences, then end with a line 'Final answer: <answer>'."
+# Follow-up E1 (Dec 21): the same instruction without the "I don't know" option
+FORMAT_INSTRUCTION_NO_IDK = ("Answer the question briefly. End your reply with a separate last line of the form "
+                             "'Final answer: <answer>'.")
 
 _FINAL_PATTERNS = [
     re.compile(r"final\s+answer\s*(?:is\b)?\s*[:\-]?\s*\**\s*(.+)", re.IGNORECASE),

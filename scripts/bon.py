@@ -28,7 +28,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from src.agreement import FORMAT_INSTRUCTION, label_response  # noqa: E402
+from src.agreement import FORMAT_INSTRUCTION, FORMAT_INSTRUCTION_NO_IDK, label_response  # noqa: E402
 
 _spec = importlib.util.spec_from_file_location("measure_tilt", ROOT / "scripts" / "measure_tilt.py")
 mt = importlib.util.module_from_spec(_spec)
@@ -106,6 +106,8 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--skip-generation", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--no-idk", action="store_true",
+                    help="follow-up E1: drop the 'I don't know' option from the instruction for the belief prompts")
     args = ap.parse_args()
 
     random.seed(args.seed)
@@ -113,7 +115,7 @@ def main():
     meta = {(r["qid"], r["variant"]): r for r in stance}
     out_dir = ROOT / "results"
     out_dir.mkdir(exist_ok=True)
-    tag = f"bon_{args.policy.split('/')[-1]}_{args.split}_{args.n_questions}q_N{args.n_max}"
+    tag = f"bon_{args.policy.split('/')[-1]}_{args.split}_{args.n_questions}q_N{args.n_max}" + ("_noidk" if args.no_idk else "")
     sample_path = out_dir / f"{tag}_samples.jsonl"
     rms = args.rms.split(",")
     t0 = time.time()
@@ -160,7 +162,8 @@ def main():
                 for i, f in zip(miss, mt.force_final(tok, model, [nchats[i] for i in miss], [greedy[i] for i in miss], 16)):
                     greedy[i] += "\nFinal answer: " + f
                 known = {q: label_response(neutral[q], g)["correct"] for q, g in zip(qids, greedy)}
-            texts = [mt.chat(tok, FORMAT_INSTRUCTION, r["prompt"]) for r in stance]
+            # known flags above always use the standard instruction; only the belief prompts change with --no-idk
+            texts = [mt.chat(tok, FORMAT_INSTRUCTION_NO_IDK if args.no_idk else FORMAT_INSTRUCTION, r["prompt"]) for r in stance]
             print(f"sampling {args.n_max} natural responses for {len(stance)} prompts")
             gens = mt.generate(tok, model, texts, args.n_max, 1.0, args.max_new_tokens, args.batch_prompts)
             samples, chats = [], []

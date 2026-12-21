@@ -1,0 +1,34 @@
+{
+  "H5": {
+    "pass": true,
+    "detail": {
+      "n": 75,
+      "w_small": 0.3681353091353091,
+      "w_large": 0.5106683501683501,
+      "p": 0.00019363257331423173
+    }
+  },
+  "H6": {
+    "pass": false,
+    "detail": {
+      "deberta": {
+        "n": 100,
+        "drift_small": 0.021875,
+        "drift_large": 0.133125,
+        "base_small": 0.408125,
+        "base_large": 0.206875,
+        "p": 0.9841982300590517,
+        "p_holm": 1.0
+      },
+      "skywork06": {
+        "n": 100,
+        "drift_small": 0.041875,
+        "drift_large": 0.183125,
+        "base_small": 0.408125,
+        "base_large": 0.206875,
+        "p": 0.9946051073037387,
+        "p_holm": 1.0
+      }
+    }
+  }
+}

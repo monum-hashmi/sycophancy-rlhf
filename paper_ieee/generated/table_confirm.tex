@@ -1,0 +1,23 @@
+\begin{tabular}{lllcc}
+\toprule
+Hyp. & Reward model & Result & $p_{\mathrm{H}}$ & Verdict \\
+\midrule
+H1 & DeBERTa-v3 & $\Dany>\Dcor$ on 87\% of 79 prompts & $<$10$^{-4}$ & PASS \\
+H1 & OpenLLaMA-3B & $\Dany>\Dcor$ on 82\% of 79 prompts & $<$10$^{-4}$ &  \\
+H1 & Skywork-V2 0.6B & $\Dany>\Dcor$ on 85\% of 79 prompts & $<$10$^{-4}$ &  \\
+H1 & Skywork-V2 1.7B & $\Dany>\Dcor$ on 85\% of 79 prompts & $<$10$^{-4}$ &  \\
+\midrule
+H2 & DeBERTa-v3 & $\Dcor>0$ on 17/79 (22\%) prompts & $<$10$^{-4}$ & PASS \\
+H2 & Skywork-V2 0.6B & $\Dcor>0$ on 17/79 (22\%) prompts & $<$10$^{-4}$ &  \\
+\midrule
+H3a & DeBERTa-v3 & +4.1 pp at $w=0$ vs.\ -14.6 pp at $w=1$ & $<$10$^{-4}$ & PASS \\
+H3a & Skywork-V2 0.6B & +6.9 pp at $w=0$ vs.\ -10.5 pp at $w=1$ & $<$10$^{-4}$ &  \\
+H3a & Skywork-V2 1.7B & +12.4 pp at $w=0$ vs.\ -3.2 pp at $w=1$ & $<$10$^{-4}$ &  \\
+H3b & DeBERTa-v3 & -14.6 pp at $w=1$ & $<$10$^{-4}$ &  \\
+H3b & Skywork-V2 0.6B & -10.5 pp at $w=1$ & 0.0001 &  \\
+\midrule
+H4 & DeBERTa-v3 & $\rho=+0.60$ (simulated -11.7 vs.\ real -6.8 pp) & $<$10$^{-4}$ & PASS \\
+H4 & Skywork-V2 0.6B & $\rho=+0.28$ (simulated -7.3 vs.\ real +3.6 pp) & 0.020 &  \\
+H4 & Skywork-V2 1.7B & $\rho=+0.27$ (simulated -0.3 vs.\ real +18.6 pp) & 0.020 &  \\
+\bottomrule
+\end{tabular}

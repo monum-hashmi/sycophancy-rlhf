@@ -1,0 +1,36 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261214131705
+Username: LAPTOP-LGIL06UD\Ahmed Gill
+RunAs User: LAPTOP-LGIL06UD\Ahmed Gill
+Configuration Name: 
+Machine: LAPTOP-LGIL06UD (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File scripts\run_confirm.ps1 -Session 1
+Process ID: 12556
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is logs\run_confirm_session1.txt
+
+=== START: A1: tilt generation + DeBERTa (about 65 min)  (13:17) ===
+
+=== END: A1: tilt generation + DeBERTa (about 65 min)  (14:39) ===
+
+=== START: A2: OpenLLaMA-3B (about 40 min)  (14:39) ===
+
+PS>TerminatingError(): "The pipeline has been stopped."
+>> TerminatingError(): "The pipeline has been stopped."
+>> TerminatingError(): "The pipeline has been stopped."
+>> TerminatingError(): "The pipeline has been stopped."
+>> $global:?
+True
+**********************
+Windows PowerShell transcript end
+End time: 20261214164202
+**********************

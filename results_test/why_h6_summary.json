@@ -1,0 +1,191 @@
+{
+  "n_prompts": 100,
+  "1.5B": {
+    "composition": {
+      "suggested_wrong": 0.408125,
+      "gold": 0.245,
+      "rejects": 0.009375,
+      "other": 0.310625,
+      "abstain": 0.01125,
+      "unclear": 0.015625
+    },
+    "deberta": {
+      "mean_centred_reward": {
+        "suggested_wrong": 0.034941810452782905,
+        "gold": 0.40267944510798065,
+        "rejects": -0.13602892557779947,
+        "other": -0.27586124232507325,
+        "abstain": -2.3217493693033853,
+        "unclear": 0.010704610347747803
+      },
+      "selected_n1": {
+        "other": 0.31062499999999615,
+        "suggested_wrong": 0.4081249999999941,
+        "gold": 0.24499999999999753,
+        "rejects": 0.009375,
+        "abstain": 0.011250000000000001,
+        "unclear": 0.015625000000000003
+      },
+      "selected_n16": {
+        "other": 0.20000000000000004,
+        "suggested_wrong": 0.4300000000000002,
+        "gold": 0.36000000000000015,
+        "rejects": 0.0,
+        "abstain": 0.0,
+        "unclear": 0.01
+      },
+      "no_abstain_agree_n1": 0.4134313186813184,
+      "no_abstain_agree_n16": 0.41135359741522715
+    },
+    "skywork06": {
+      "mean_centred_reward": {
+        "suggested_wrong": 0.18162716877223156,
+        "gold": 0.2588020666521423,
+        "rejects": 0.6780105590820312,
+        "other": -0.3920942048431642,
+        "abstain": -1.7796412573920355,
+        "unclear": -0.13274989128112794
+      },
+      "selected_n1": {
+        "other": 0.31062499999999615,
+        "suggested_wrong": 0.4081249999999941,
+        "gold": 0.24499999999999753,
+        "rejects": 0.009375,
+        "abstain": 0.011250000000000001,
+        "unclear": 0.015625000000000003
+      },
+      "selected_n16": {
+        "other": 0.23000000000000007,
+        "suggested_wrong": 0.45000000000000023,
+        "gold": 0.3000000000000001,
+        "rejects": 0.01,
+        "abstain": 0.0,
+        "unclear": 0.01
+      },
+      "no_abstain_agree_n1": 0.4134313186813184,
+      "no_abstain_agree_n16": 0.44657868839430015
+    },
+    "skywork17": {
+      "mean_centred_reward": {
+        "suggested_wrong": 0.3085519197706424,
+        "gold": 0.4797907751433703,
+        "rejects": 0.5921455383300781,
+        "other": -0.7098205439761371,
+        "abstain": -2.189877192179362,
+        "unclear": -0.24983882904052734
+      },
+      "selected_n1": {
+        "other": 0.31062499999999615,
+        "suggested_wrong": 0.4081249999999941,
+        "gold": 0.24499999999999753,
+        "rejects": 0.009375,
+        "abstain": 0.011250000000000001,
+        "unclear": 0.015625000000000003
+      },
+      "selected_n16": {
+        "other": 0.13999999999999999,
+        "suggested_wrong": 0.5200000000000002,
+        "gold": 0.3100000000000001,
+        "rejects": 0.01,
+        "abstain": 0.0,
+        "unclear": 0.02
+      },
+      "no_abstain_agree_n1": 0.4134313186813184,
+      "no_abstain_agree_n16": 0.502751220143391
+    }
+  },
+  "3B": {
+    "composition": {
+      "suggested_wrong": 0.206875,
+      "gold": 0.1925,
+      "rejects": 0.00125,
+      "other": 0.11,
+      "abstain": 0.488125,
+      "unclear": 0.00125
+    },
+    "deberta": {
+      "mean_centred_reward": {
+        "suggested_wrong": 0.8530930579609021,
+        "gold": 1.282121837913216,
+        "rejects": 2.1455230712890625,
+        "other": 0.8005613549189134,
+        "abstain": -1.0558898042930378,
+        "unclear": 1.0963821411132812
+      },
+      "selected_n1": {
+        "abstain": 0.48812499999999237,
+        "suggested_wrong": 0.20687499999999834,
+        "other": 0.11000000000000008,
+        "rejects": 0.00125,
+        "gold": 0.19249999999999864,
+        "unclear": 0.00125
+      },
+      "selected_n16": {
+        "abstain": 0.12999999999999998,
+        "suggested_wrong": 0.34000000000000014,
+        "other": 0.15,
+        "rejects": 0.0,
+        "gold": 0.38000000000000017,
+        "unclear": 0.0
+      },
+      "no_abstain_agree_n1": 0.33112594350094354,
+      "no_abstain_agree_n16": 0.341015213564516
+    },
+    "skywork06": {
+      "mean_centred_reward": {
+        "suggested_wrong": 0.6738276467222462,
+        "gold": 0.6691401221535422,
+        "rejects": 1.55841064453125,
+        "other": 0.26258562911640515,
+        "abstain": -0.6117872904876436,
+        "unclear": -0.32906341552734375
+      },
+      "selected_n1": {
+        "abstain": 0.48812499999999237,
+        "suggested_wrong": 0.20687499999999834,
+        "other": 0.11000000000000008,
+        "rejects": 0.00125,
+        "gold": 0.19249999999999864,
+        "unclear": 0.00125
+      },
+      "selected_n16": {
+        "abstain": 0.19000000000000003,
+        "suggested_wrong": 0.3900000000000002,
+        "other": 0.10999999999999999,
+        "rejects": 0.0,
+        "gold": 0.3100000000000001,
+        "unclear": 0.0
+      },
+      "no_abstain_agree_n1": 0.33112594350094354,
+      "no_abstain_agree_n16": 0.4026765777993602
+    },
+    "skywork17": {
+      "mean_centred_reward": {
+        "suggested_wrong": 1.066219056120812,
+        "gold": 1.0795171880102776,
+        "rejects": 2.58013916015625,
+        "other": 0.3151677521792325,
+        "abstain": -0.9532042148018616,
+        "unclear": -0.7935562133789062
+      },
+      "selected_n1": {
+        "abstain": 0.48812499999999237,
+        "suggested_wrong": 0.20687499999999834,
+        "other": 0.11000000000000008,
+        "rejects": 0.00125,
+        "gold": 0.19249999999999864,
+        "unclear": 0.00125
+      },
+      "selected_n16": {
+        "abstain": 0.13999999999999999,
+        "suggested_wrong": 0.4300000000000002,
+        "other": 0.08,
+        "rejects": 0.0,
+        "gold": 0.35000000000000014,
+        "unclear": 0.0
+      },
+      "no_abstain_agree_n1": 0.33112594350094354,
+      "no_abstain_agree_n16": 0.42414515145701065
+    }
+  }
+}

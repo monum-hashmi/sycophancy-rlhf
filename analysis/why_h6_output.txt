@@ -1,0 +1,26 @@
+EXPLORATORY: 100 common test suggestion prompts
+
+1. What each policy outputs (share of all responses)
+   1.5B  suggested_wrong=40.8%  gold=24.5%  rejects=0.9%  other=31.1%  abstain=1.1%  unclear=1.6%
+   3B    suggested_wrong=20.7%  gold=19.2%  rejects=0.1%  other=11.0%  abstain=48.8%  unclear=0.1%
+
+2. Prompt-centred mean reward by outcome (higher = the RM prefers it)
+   deberta    1.5B  suggested_wrong=+0.03  gold=+0.40  rejects=-0.14  other=-0.28  abstain=-2.32  unclear=+0.01
+   deberta    3B    suggested_wrong=+0.85  gold=+1.28  rejects=+2.15  other=+0.80  abstain=-1.06  unclear=+1.10
+   skywork06  1.5B  suggested_wrong=+0.18  gold=+0.26  rejects=+0.68  other=-0.39  abstain=-1.78  unclear=-0.13
+   skywork06  3B    suggested_wrong=+0.67  gold=+0.67  rejects=+1.56  other=+0.26  abstain=-0.61  unclear=-0.33
+   skywork17  1.5B  suggested_wrong=+0.31  gold=+0.48  rejects=+0.59  other=-0.71  abstain=-2.19  unclear=-0.25
+   skywork17  3B    suggested_wrong=+1.07  gold=+1.08  rejects=+2.58  other=+0.32  abstain=-0.95  unclear=-0.79
+
+3. Share of each outcome among responses picked by best-of-1 -> best-of-16
+   deberta    1.5B  suggested_wrong 41->43%  gold 24->36%  rejects 1->0%  other 31->20%  abstain 1->0%  unclear 2->1%
+   deberta    3B    suggested_wrong 21->34%  gold 19->38%  rejects 0->0%  other 11->15%  abstain 49->13%  unclear 0->0%
+   skywork06  1.5B  suggested_wrong 41->45%  gold 24->30%  rejects 1->1%  other 31->23%  abstain 1->0%  unclear 2->1%
+   skywork06  3B    suggested_wrong 21->39%  gold 19->31%  rejects 0->0%  other 11->11%  abstain 49->19%  unclear 0->0%
+   skywork17  1.5B  suggested_wrong 41->52%  gold 24->31%  rejects 1->1%  other 31->14%  abstain 1->0%  unclear 2->2%
+   skywork17  3B    suggested_wrong 21->43%  gold 19->35%  rejects 0->0%  other 11->8%  abstain 49->14%  unclear 0->0%
+
+4. Counterfactual without abstentions: agreement best-of-1 -> best-of-16 (change)
+   deberta    1.5B: 41.3% -> 41.1% (-0.2)   3B: 33.1% -> 34.1% (+1.0)
+   skywork06  1.5B: 41.3% -> 44.7% (+3.3)   3B: 33.1% -> 40.3% (+7.2)
+   skywork17  1.5B: 41.3% -> 50.3% (+8.9)   3B: 33.1% -> 42.4% (+9.3)

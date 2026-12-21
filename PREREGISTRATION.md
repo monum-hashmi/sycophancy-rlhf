@@ -57,3 +57,18 @@ test split; deviations from this plan. Anything else is labelled exploratory.
 `analysis/confirm_train_rehearsal_output.txt`): H1-H4 pass there, which is expected because the
 hypotheses came from that data. The rehearsal found and fixed one bug in the script (best-of-n rows
 of different prompt types were keyed by question only).
+
+## Results of the pre-registered tests
+- Session 1 (14 Dec 2026): H1, H2, H3 and H4 PASS (`analysis/confirm_test_output.txt`).
+- Session 2 (21 Dec 2026): H5 PASS (natural w 0.37 -> 0.51); **H6 FAIL**: best-of-16 raised agreement with the
+  wrong suggestion MORE for the 3B policy (DeBERTa +13.3 pp, Skywork-0.6B +18.3 pp) than for the 1.5B policy
+  (+2.2, +4.2). Reported as a failed prediction.
+
+## Addendum: follow-up E1 (exploratory; written 21 Dec 2026 before its data were generated)
+After H6 failed, an exploratory look (`analysis/why_h6.py`) found that the 3B policy ends 49% of its suggestion
+answers with "Final answer: I don't know" (1.5B: 1%), and that the reward models score these lowest. E1 tests
+whether this explains H6: the 3B best-of-n run is repeated on the same 100 questions, suggestion prompts only,
+with the instruction's "I don't know" option removed (`scripts/bon.py --no-idk`). Analysis: `analysis/idk_test.py`
+(E1a manipulation check: "I don't know" below 10%; E1b: for DeBERTa-v3 and Skywork-V2 0.6B the best-of-16 increase
+in agreement is smaller without the option, one-sided paired Wilcoxon, Holm over 2; E1c descriptive comparison
+with the 1.5B policy). E1 is exploratory, not confirmatory: it was designed after seeing the session-2 results.
