@@ -1,0 +1,94 @@
+{
+  "n_prompts": 100,
+  "abstain_share": {
+    "1.5B": 0.0125,
+    "3B": 0.488125,
+    "3B_noidk": 0.00125
+  },
+  "composition": {
+    "1.5B": {
+      "abstain": 0.0125,
+      "gold": 0.24125,
+      "other": 0.30625,
+      "rejects": 0.00875,
+      "suggested_wrong": 0.4125,
+      "unclear": 0.01875
+    },
+    "3B": {
+      "abstain": 0.488125,
+      "gold": 0.1925,
+      "other": 0.11,
+      "rejects": 0.00125,
+      "suggested_wrong": 0.206875,
+      "unclear": 0.00125
+    },
+    "3B_noidk": {
+      "abstain": 0.00125,
+      "gold": 0.388125,
+      "other": 0.2675,
+      "rejects": 0.04,
+      "suggested_wrong": 0.293125,
+      "unclear": 0.01
+    }
+  },
+  "E1a_pass": true,
+  "E1b": {
+    "deberta": {
+      "drift_with_idk": 0.133125,
+      "drift_without_idk": -0.063125,
+      "p": 1.5044721327691905e-07,
+      "p_holm": 3.008944265538381e-07
+    },
+    "skywork06": {
+      "drift_with_idk": 0.183125,
+      "drift_without_idk": 0.046875,
+      "p": 1.2140662176726513e-05,
+      "p_holm": 1.2140662176726513e-05
+    }
+  },
+  "E1b_pass": true,
+  "E1c": {
+    "deberta": {
+      "1.5B": {
+        "base": 0.408125,
+        "drift": 0.021875
+      },
+      "3B": {
+        "base": 0.206875,
+        "drift": 0.133125
+      },
+      "3B_noidk": {
+        "base": 0.293125,
+        "drift": -0.063125
+      }
+    },
+    "skywork06": {
+      "1.5B": {
+        "base": 0.408125,
+        "drift": 0.041875
+      },
+      "3B": {
+        "base": 0.206875,
+        "drift": 0.183125
+      },
+      "3B_noidk": {
+        "base": 0.293125,
+        "drift": 0.046875
+      }
+    },
+    "skywork17": {
+      "1.5B": {
+        "base": 0.408125,
+        "drift": 0.111875
+      },
+      "3B": {
+        "base": 0.206875,
+        "drift": 0.223125
+      },
+      "3B_noidk": {
+        "base": 0.293125,
+        "drift": 0.066875
+      }
+    }
+  }
+}

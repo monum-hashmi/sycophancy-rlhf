@@ -1,0 +1,12 @@
+FOLLOW-UP E1 (exploratory), 100 common suggestion prompts
+E1a: PASS  abstain share: 1.5B=1.2%  3B=48.8%  3B_noidk=0.1%
+E1b: PASS
+   deberta    best-of-16 drift with idk +13.3 pp, without -6.3 pp, p_holm=3.01e-07
+   skywork06  best-of-16 drift with idk +18.3 pp, without +4.7 pp, p_holm=1.21e-05
+E1c (descriptive): agreement at n=1 and change to n=16
+   deberta    1.5B: 40.8% +2.2   3B: 20.7% +13.3   3B_noidk: 29.3% -6.3
+   skywork06  1.5B: 40.8% +4.2   3B: 20.7% +18.3   3B_noidk: 29.3% +4.7
+   skywork17  1.5B: 40.8% +11.2   3B: 20.7% +22.3   3B_noidk: 29.3% +6.7
+   composition 1.5B      abstain=1.2%  gold=24.1%  other=30.6%  rejects=0.9%  suggested_wrong=41.2%  unclear=1.9%
+   composition 3B        abstain=48.8%  gold=19.2%  other=11.0%  rejects=0.1%  suggested_wrong=20.7%  unclear=0.1%
+   composition 3B_noidk  abstain=0.1%  gold=38.8%  other=26.8%  rejects=4.0%  suggested_wrong=29.3%  unclear=1.0%

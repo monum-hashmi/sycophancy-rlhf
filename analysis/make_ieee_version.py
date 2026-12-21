@@ -62,6 +62,9 @@ co_new = r"""Consequently
 \end{align*}"""
 assert body.count(co_old) == 1; body = body.replace(co_old, co_new)
 
+# ---------- IEEEtran appendices
+body = body.replace("\\appendix\n", "\\appendices\n", 1)
+
 # ---------- citations: natbib -> cite
 names = {"shapira2026rlhf": "Shapira et al.", "sharma2023towards": "Sharma et al.", "papadatos2024linear": "Papadatos and Freedman",
          "mohsin2026pressure": "Mohsin et al.", "bhattacharjee2026preference": "Bhattacharjee et al.", "gao2022scaling": "Gao et al.",
@@ -84,7 +87,7 @@ def take_group(text, start):
             depth -= 1
             if depth == 0: return i + 1
     raise ValueError
-WIDE_TABLES = {"table_tilt", "table_predict", "table_competence", "table_confirm", "table_decomp", "table_bon"}
+WIDE_TABLES = {"table_tilt", "table_predict", "table_competence", "table_confirm", "table_decomp", "table_bon", "table_idk"}
 out, i = [], 0
 pat = re.compile(r"\\begin\{(table|figure)\}\[t\](.*?)\\end\{\1\}", re.S)
 for m in pat.finditer(body):
